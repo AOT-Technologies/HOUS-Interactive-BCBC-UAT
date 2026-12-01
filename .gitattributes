@@ -1,0 +1,3 @@
+# The deploy script runs on Linux (the CI runner and the UAT host): it must never have CRLF.
+*.sh text eol=lf
+.github/scripts/** text eol=lf
