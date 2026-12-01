@@ -31,6 +31,7 @@ BC Building Code Interactive Web Application — project documentation.
 
 ## Deployment
 
+- [deployment/UAT-AWS.md](deployment/UAT-AWS.md) — How UAT is built and deployed on AWS (every merge into `develop`)
 - [deployment/DEPLOYMENT.md](deployment/DEPLOYMENT.md) — Deployment configuration
 - [deployment/MANUAL-DEPLOYMENT-GUIDE.md](deployment/MANUAL-DEPLOYMENT-GUIDE.md) — Step-by-step manual deployment
 

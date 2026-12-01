@@ -1,5 +1,8 @@
 # Manual Deployment Guide
 
+> **Note:** the OpenShift workflows described here were removed from this repository. It now deploys UAT
+> on AWS on every merge into `develop`; see [UAT-AWS.md](UAT-AWS.md).
+
 This guide shows how to manually trigger deployments from any branch using GitHub Actions.
 
 ## When to Use Manual Deployments

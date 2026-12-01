@@ -1,5 +1,8 @@
 # Deployment Guide
 
+> **Note:** the OpenShift workflows described here (`dev-deploy`, `test-deploy`, `prod-deploy`) were removed
+> from this repository. It now deploys UAT on AWS on every merge into `develop`; see [UAT-AWS.md](UAT-AWS.md).
+
 This document describes how to deploy the BC Building Code Interactive Web Application to OpenShift.
 
 ## Prerequisites
