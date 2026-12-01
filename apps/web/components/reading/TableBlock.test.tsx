@@ -661,6 +661,57 @@ describe('TableBlock', () => {
     expect(screen.getByText('Forming Part of Sentence 1.3.1.2.(1)')).toBeInTheDocument();
   });
 
+  // CLAUDE-AUTOFIX CL-028 CF-00876 | issue 2562 | Caption wording as the PDF prints it.
+  it.each([
+    [['art1.sent1', 'art2.sent1'], 'Forming Part of Sentences 3.1.2.1.(1) and 3.1.2.2.(1)'],
+    [['art1.sent3', 'art1.sent4'], 'Forming Part of Sentences 3.1.2.1.(3) and (4)'],
+    [['art1', 'art2'], 'Forming Part of Articles 3.1.2.1. and 3.1.2.2.'],
+    [['art1.sent2', 'art3.sent1', 'art8.sent1'], 'Forming Part of Sentences 3.1.2.1.(2), 3.1.2.3.(1) and 3.1.2.8.(1)'],
+    [['art1', 'art2', 'art4.sent2'], 'Forming Part of Articles 3.1.2.1. and 3.1.2.2., and Sentence 3.1.2.4.(2)'],
+    [['art1.sent1.clause2.subclause3'], 'Forming Part of Subclause 3.1.2.1.(1)(b)(iii)'],
+  ])('writes the forming part caption like the PDF for %j', (targets, expected) => {
+    const table = {
+      id: 'nbc.divB.part3.sect1.subsect2.art9.table1',
+      type: 'table',
+      number: '3.1.2.9.',
+      title: 'Title',
+      headers: [['Header']],
+      rows: [{ cells: [{ content: 'Data' }] }],
+      formingPart: targets.map((target) => ({
+        type: 'internal',
+        target: `nbc.divB.part3.sect1.subsect2.${target}`,
+        display_type: 'long',
+      })),
+    } as unknown as Table;
+
+    render(<TableBlock table={table} />);
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  // CLAUDE-AUTOFIX CL-028 CF-10563 | issue 2566 | A few tables print "Forming part of" with a lowercase "part" in the PDF.
+  it.each([
+    ['nbc.divB.part10.sect2.subsect3.art3.table4', 'Forming part of Sentences 10.2.3.3.(1) and (2)'],
+    ['nbc.divB.part3.sect1.subsect2.art1.table1', 'Forming Part of Sentences 10.2.3.3.(1) and (2)'],
+  ])('writes the forming part caption of %s with the PDF letter case', (id, expected) => {
+    const table = {
+      id,
+      type: 'table',
+      number: '10.2.3.3.',
+      title: 'Title',
+      headers: [['Header']],
+      rows: [{ cells: [{ content: 'Data' }] }],
+      formingPart: [
+        { type: 'internal', target: 'nbc.divB.part10.sect2.subsect3.art3.sent1', display_type: 'long' },
+        { type: 'internal', target: 'nbc.divB.part10.sect2.subsect3.art3.sent2', display_type: 'long' },
+      ],
+    } as unknown as Table;
+
+    render(<TableBlock table={table} />);
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
   it('renders Appendix D table numbering from appendix-style ids when number is omitted', () => {
     const table: Table = {
       id: 'nbc.divB.appendixD.appsect1.subsect1.article2.table1',
@@ -702,7 +753,8 @@ describe('TableBlock', () => {
     render(<TableBlock table={table} />);
 
     expect(screen.getByText('Table C-1')).toBeInTheDocument();
-    expect(screen.getByText('Forming Part of Appendix C')).toBeInTheDocument();
+    // CLAUDE-AUTOFIX CL-083 CF-08737 | issue 1457 | The PDF prints no "Forming Part of ..." line under Appendix C/D tables.
+    expect(screen.queryByText('Forming Part of Appendix C')).not.toBeInTheDocument();
     expect(screen.getByText('Wind Speeds')).toBeInTheDocument();
   });
 
@@ -725,7 +777,8 @@ describe('TableBlock', () => {
     expect(screen.getByText('Data')).toBeInTheDocument();
   });
 
-  it('normalizes em dash table values to hyphen', () => {
+  // CLAUDE-AUTOFIX CL-099 CF-04628 | issue 6746 | Table cells keep the PDF's em dash (PDF Table 3.1.3.1. prints '—', not '-').
+  it('keeps em dash table values as printed in the PDF', () => {
     const table: Table = {
       id: 'test-table-dash',
       type: 'table',
@@ -741,7 +794,7 @@ describe('TableBlock', () => {
 
     render(<TableBlock table={table} />);
 
-    expect(screen.getByText('-')).toBeInTheDocument();
+    expect(screen.getByText('—')).toBeInTheDocument();
   });
 
   it('applies explicit colspan in raw table structure', () => {
@@ -1189,7 +1242,7 @@ describe('TableBlock', () => {
     expect(screen.getByText('Descriptor')).toBeInTheDocument();
   });
 
-  it('adds sentence suffix from own-article forming_part for single tables', () => {
+  it('numbers a single table after its Article only, without a sentence suffix', () => {
     const table = {
       id: 'nbc.divA.part1.sect1.subsect1.art1.table1',
       type: 'table' as const,
@@ -1203,8 +1256,9 @@ describe('TableBlock', () => {
 
     render(<TableBlock table={table as unknown as Table} />);
 
-    // getTableNumberDisplay omits trailing dot when number ends with ')'
-    expect(screen.getByText('Table 1.1.1.1.(5)')).toBeInTheDocument();
+    // BBC-186 / BBC-187: single tables print "Table 3.1.8.4." in the PDF, never "Table 3.1.8.4.(2)"
+    expect(screen.getByText('Table 1.1.1.1.')).toBeInTheDocument();
+    expect(screen.queryByText('Table 1.1.1.1.(5)')).not.toBeInTheDocument();
   });
 
   it('does not use forming_part from a different article for the table number', () => {
