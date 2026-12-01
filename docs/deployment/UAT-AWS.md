@@ -8,9 +8,10 @@ This repository is the UAT copy of the BC Building Code interactive site, served
 `.github/workflows/deploy-uat.yaml` runs on every push to `develop` (a merged pull request is one):
 
 1. **Build.** The repository's `Dockerfile` is built and pushed to Amazon ECR as
-   `bc-buildingcode/app:interactive-sha-<commit>` (AWS account 653405621825, ca-central-1). The
-   repository holds the images of every BC application, so every tag starts with the application
-   name (`interactive-` here); the standard is in `bc-building-terraform`, `ecr/README.md`. A re-run of
+   `bc-buildingcode/app:interactive-uat-sha-<commit>` (AWS account 653405621825, ca-central-1). The
+   repository holds the images of every BC application for every environment, so every tag starts
+   with the application and the environment (`interactive-uat-` here); the standard is in
+   `bc-building-terraform`, `ecr/README.md`. A re-run of
    the same commit reuses its image: ECR tags are immutable.
 2. **Deploy.** `.github/scripts/deploy-uat.sh` is sent to the UAT host over AWS Systems Manager. It
    pulls the image, restarts the site on it, checks `/health` and puts the previous image back if the
@@ -24,7 +25,7 @@ ECR repository. The environment is restricted to the `develop` branch because th
 ## Redeploying or rolling back
 
 Actions -> Deploy to UAT -> Run workflow, with the tag of an image that is already in ECR (for example
-`interactive-sha-a1b2c3d`; every run lists its tag in its summary). Leave the tag empty to build and deploy
+`interactive-uat-sha-a1b2c3d`; every run lists its tag in its summary). Leave the tag empty to build and deploy
 the branch the workflow is run from.
 
 ## Where things live

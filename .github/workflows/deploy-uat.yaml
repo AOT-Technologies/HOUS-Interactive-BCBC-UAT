@@ -1,22 +1,23 @@
 # Deploy to UAT (uat.buildingcode.aot-technologies.com).
 #
 # The ECR repository bc-buildingcode/app holds the images of every BC application,
-# so every tag starts with the application's name; this site's are
-# interactive-sha-<commit> (standard: bc-building-terraform, ecr/README.md).
+# built for every environment, so every tag starts with the application and the
+# environment: this site's are interactive-uat-sha-<commit> (standard:
+# bc-building-terraform, ecr/README.md).
 #
 # Every push to develop, which is what merging a pull request into develop is,
 # builds the image, pushes it to Amazon ECR and puts it on the UAT host. Nothing
 # else is needed.
 #
 #   build   builds the repository's Dockerfile and pushes
-#           bc-buildingcode/app:interactive-sha-<commit> to ECR
+#           bc-buildingcode/app:interactive-uat-sha-<commit> to ECR
 #   deploy  sends .github/scripts/deploy-uat.sh to the UAT host over AWS Systems
 #           Manager: it pulls the image, restarts the site on it, checks /health
 #           and puts the previous image back if the check fails
 #
 # To redeploy or roll back, run this workflow by hand (Actions -> Deploy to UAT
 # -> Run workflow) with the tag of an image that is already in ECR, for example
-# interactive-sha-a1b2c3d. Left empty, a manual run builds and deploys the branch it
+# interactive-uat-sha-a1b2c3d. Left empty, a manual run builds and deploys the branch it
 # is run from.
 #
 # Authentication is OIDC: the jobs run in the GitHub environment `uat`, which
@@ -33,7 +34,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: "Redeploy an image that is already in ECR, e.g. interactive-sha-a1b2c3d. Leave empty to build and deploy this commit."
+        description: "Redeploy an image that is already in ECR, e.g. interactive-uat-sha-a1b2c3d. Leave empty to build and deploy this commit."
         required: false
         default: ""
         type: string
@@ -77,7 +78,7 @@ jobs:
         id: meta
         run: |
           COMMIT=$(git rev-parse HEAD)
-          TAG="interactive-sha-$(git rev-parse --short=7 HEAD)"
+          TAG="interactive-uat-sha-$(git rev-parse --short=7 HEAD)"
           echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
           echo "image_tag=$TAG" >> "$GITHUB_OUTPUT"
           # ECR tags are immutable, so a re-run of the same commit finds its
@@ -106,6 +107,7 @@ jobs:
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ steps.meta.outputs.commit }}
             com.aot.bc.app=interactive
+            com.aot.bc.env=uat
           tags: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ steps.meta.outputs.image_tag }}
           cache-from: type=gha
           # The cache is only a speed-up: a cache-service error must not cancel
