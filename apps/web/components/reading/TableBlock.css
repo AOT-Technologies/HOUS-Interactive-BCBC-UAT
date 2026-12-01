@@ -42,11 +42,394 @@
 
 .table-block__forming-part {
   margin-top: 0.1rem;
+  /* CLAUDE-AUTOFIX CL-005 CF-00877 | issue 7286 | The "Forming Part of" line is bold in the PDF, like the table title. */
+  font-weight: var(--typography-font-weights-bold, 700);
   font-family: var(--typography-font-families-bc-sans, 'BC Sans', sans-serif);
   font-size: 1rem;
   line-height: 1.35;
   color: var(--typography-color-primary, #313132);
   text-align: center;
+}
+
+/* CLAUDE-AUTOFIX CL-005 CF-10515 | issue 3687 | The 2 Division A tables 1.1.1.1.(5) and (6) print the caption "Forming part of ..." in plain type in the PDF. */
+.table-block[id="nbc.divA.part1.sect1.subsect1.art1.table1"] .table-block__forming-part,
+.table-block[id="nbc.divA.part1.sect1.subsect1.art1.table2"] .table-block__forming-part {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
+/* CLAUDE-AUTOFIX CL-005 CF-00877 | issue 7286 | These 7 tables print the "Forming Part of" line in plain type in the PDF (Tables 3.4.3.2.-B, 3.5.3.1., 9.36.6.3.-C to -G), so they stay plain. */
+.table-block[id="nbc.divB.part3.sect4.subsect3.art2.table2"] .table-block__forming-part,
+.table-block[id="nbc.divB.part3.sect5.subsect3.art1.table1"] .table-block__forming-part,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableC"] .table-block__forming-part,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableD"] .table-block__forming-part,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableE"] .table-block__forming-part,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableF"] .table-block__forming-part,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] .table-block__forming-part,
+/* BBC-181 (QA re-open #3): Ministerial Order BA 2024 01 prints Table 3.1.3.1.'s "Forming Part of" line in plain type. */
+.table-block[id="nbc.divB.part3.sect1.subsect3.art1.table1"] .table-block__forming-part {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
+/* CLAUDE-AUTOFIX CL-063 CF-00374 | issue 125 | In these 112 tables every footnote marker, superscript and subscript in a header cell is plain in the PDF (the header words are bold); each table was checked live. Tables where the PDF mixes bold and plain glyphs are not listed. */
+.table-block[id="nbc.divB.appendixD.appsect1.subsect1.article2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect10.article1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect3.article4.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect3.article4.table3"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect3.article9.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect5.article1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article1.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article1.table3"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article1.table4"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article1.table5"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article1.table6"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article6.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect3.subsect1.article1.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part1.sect3.subsect1.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table10"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table3"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table4"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table5"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table6"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table7"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table8"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table9"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part10.sect4.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect1.subsect17.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect1.subsect8.art17.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art25.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art30.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art50.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art53.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art54.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art58.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art62.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art64.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art68.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art70.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art78.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art80.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art83.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art85.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect2.art87.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect3.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect3.art1.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect3.art1.table3"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect3.art1.table4"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect3.art1.table5"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect2.subsect5.art8.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect3.subsect1.art5.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect3.subsect1.art5.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect4.subsect2.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect4.subsect2.art1.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.sect4.subsect2.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect3.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect3.art2.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect7.art3.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect7.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect7.art7.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art11.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art18.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art5.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art9.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part5.sect4.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part7.sect2.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part8.sect3.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote152.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote223.div3.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect10.subsect14.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect10.subsect14.art4.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect10.subsect14.art5.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect10.subsect15.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect10.subsect2.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect12.subsect2.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect15.subsect4.art2.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect21.subsect2.art5.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect21.subsect2.art5.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect23.subsect14.art8.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect23.subsect17.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect25.subsect5.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect27.subsect5.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect27.subsect5.art4.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect28.subsect4.art3.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect3.subsect2.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect34.subsect2.art7.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art6.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art6.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art6.table3"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art8.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art8.table2"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect3.art10.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect4.art2.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect5.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableA"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableB"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableC"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableD"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableE"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableF"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableH"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect7.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect38.subsect1.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect5.subsect3.art1.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect6.subsect1.art3.table7"] .table-block__header-cell :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect9.subsect7.art4.table1"] .table-block__header-cell :is(sup, sub, .cross-reference-link) {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
+/* CLAUDE-AUTOFIX CL-063 CF-06144 | issue 967 | In these 14 tables the whole header row is plain in the PDF (ArialNarrow regular, checked with the PDF fonts): Tables 10.2.3.3. (1 to 10) and 9.36.6.3.-C to -F. */
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table1"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table2"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table3"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table4"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table5"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table6"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table7"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table8"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table9"] .table-block__header-cell,
+.table-block[id="nbc.divB.part10.sect2.subsect3.art3.table10"] .table-block__header-cell,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableC"] .table-block__header-cell,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableD"] .table-block__header-cell,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableE"] .table-block__header-cell,
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableF"] .table-block__header-cell {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
+/* CLAUDE-AUTOFIX CL-063 CF-00274 | issue 51 | These 73 header cells in 13 tables are plain in the PDF (ArialNarrow regular, checked with the PDF fonts) while the other header cells of the same tables are bold. Cells are addressed by table id, header row and position on the page; each was checked live. */
+.table-block[id="nbc.divA.part1.appendix.appnote7.div5.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divA.part1.appendix.appnote7.div5.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divA.part1.appendix.appnote7.div5.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divA.part1.appendix.appnote7.div5.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divA.part1.appendix.appnote7.div5.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.appendix.appnote129a.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote129a.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.appendix.appnote129a.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.appendix.appnote129a.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(6),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableB"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(7),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(6),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(7),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(8),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(9),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table3"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(10),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(6),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(7),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(8),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(9),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table4"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(10),
+/* CLAUDE-AUTOFIX CL-063 CF-04859 | issue 2626 | GWB-A, GWB-B and GWB-C are plain in the PDF (ArialNarrow regular); they are cells 1-3 of header row 3 because HWP, Storey and DWB span down from the rows above. */
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(6),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(7),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(8),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(9),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art6.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art6.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art6.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art6.table1"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(3) > .table-block__header-cell:nth-child(6),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(2),
+/* CLAUDE-AUTOFIX CL-063 CF-06098 | issue 3233 | Step numbers 3 and 4 are plain in the PDF (ArialNarrow regular); they are cells 1-2 of header row 2 because Total Volume and Energy Performance Metrics span down from row 1. */
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] thead > tr:nth-child(2) > .table-block__header-cell:nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableH"] thead > tr:nth-child(1) > .table-block__header-cell:nth-child(3) {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
+/* CLAUDE-AUTOFIX CL-063 CF-09424 | issue 5565 | In these 74 header cells (46 tables) every footnote marker, superscript and subscript is plain in the PDF while the words stay bold; in these 33 header cells (10 tables) the whole cell is plain in the PDF. Each cell was matched by its text in the live page (latest_31 issues). */
+.table-block[id="nbc.divB.appendixC.table2"] thead > tr:nth-child(2) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixC.table2"] thead > tr:nth-child(2) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect1.subsect7.article1.table1"] thead > tr:nth-child(2) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect1.subsect7.article1.table1"] thead > tr:nth-child(2) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect1.subsect7.article1.table1"] thead > tr:nth-child(2) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect3.article4.table4"] thead > tr:nth-child(2) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect3.article4.table4"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect8.article2.table1"] thead > tr:nth-child(1) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect8.article2.table1"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect8.article2.table1"] thead > tr:nth-child(3) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixD.appsect3.subsect1.article1.table1"] thead > tr:nth-child(2) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.appendix.appnote107.table1"] thead > tr:nth-child(1) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.appendix.appnote107.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.appendix.appnote107.table3"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part3.appendix.appnote107.table4"] thead > tr:nth-child(1) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art10.table1"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art10.table1"] thead > tr:nth-child(3) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art10.table1"] thead > tr:nth-child(3) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art10.table1"] thead > tr:nth-child(3) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art2.table2"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect6.art2.table2"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art4.table2"] thead > tr:nth-child(2) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art5.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.part4.sect1.subsect8.art5.table1"] thead > tr:nth-child(2) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote118.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote120.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote120.table2"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote120.table2"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote170.div2.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote232.div2.table1"] thead > tr:nth-child(3) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote232.div2.table2"] thead > tr:nth-child(4) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote237.table1"] thead > tr:nth-child(4) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote237.table2"] thead > tr:nth-child(4) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote237.table3"] thead > tr:nth-child(4) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote257.table1"] thead > tr:nth-child(1) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote257.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote257.table1"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote82.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.appendix.appnote82.table3"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect15.subsect3.art4.table1"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect15.subsect3.art4.table1"] thead > tr:nth-child(2) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect15.subsect3.art4.table1"] thead > tr:nth-child(2) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect15.subsect4.art2.table1"] thead > tr:nth-child(2) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect29.subsect6.art1.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect3.subsect1.art7.table1"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table1"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table1"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table2"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table2"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table4"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art8.table3"] thead > tr:nth-child(1) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art8.table3"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables1.table2"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables1.table2"] thead > tr:nth-child(1) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table1"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table11"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table11"] thead > tr:nth-child(1) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table12"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table12"] thead > tr:nth-child(1) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table13"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table13"] thead > tr:nth-child(1) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table14"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table14"] thead > tr:nth-child(1) > :nth-child(4) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table15"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table16"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table16"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table17"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table17"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table18"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table18"] thead > tr:nth-child(1) > :nth-child(3) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table19"] thead > tr:nth-child(1) > :nth-child(2) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table2"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table3"] thead > tr:nth-child(3) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divBV2.part9.spectables2.table4"] thead > tr:nth-child(2) > :nth-child(1) :is(sup, sub, .cross-reference-link),
+.table-block[id="nbc.divB.appendixC.table3"] thead > tr:nth-child(2) > :nth-child(1),
+.table-block[id="nbc.divB.appendixC.table3"] thead > tr:nth-child(2) > :nth-child(2),
+.table-block[id="nbc.divB.appendixC.table3"] thead > tr:nth-child(2) > :nth-child(3),
+.table-block[id="nbc.divB.appendixC.table3"] thead > tr:nth-child(2) > :nth-child(4),
+.table-block[id="nbc.divB.appendixC.table3"] thead > tr:nth-child(2) > :nth-child(5),
+.table-block[id="nbc.divBV2.part9.appendix.appnote118a.table1"] thead > tr:nth-child(2) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.appendix.appnote118a.table1"] thead > tr:nth-child(2) > :nth-child(2),
+.table-block[id="nbc.divBV2.part9.appendix.appnote199a.tableA"] thead > tr:nth-child(2) > :nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(6),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(7),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(8),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(9),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table1"] thead > tr:nth-child(3) > :nth-child(10),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(5),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(6),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(7),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(8),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(9),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art11.table2"] thead > tr:nth-child(3) > :nth-child(10),
+.table-block[id="nbc.divBV2.part9.sect23.subsect13.art7.table1"] thead > tr:nth-child(3) > :nth-child(10),
+.table-block[id="nbc.divBV2.part9.sect23.subsect6.art1.table1"] thead > tr:nth-child(1) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableA"] thead > tr:nth-child(1) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableB"] thead > tr:nth-child(1) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect37.subsect1.art3.table1"] thead > tr:nth-child(1) > :nth-child(1) {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
+/* CLAUDE-AUTOFIX CL-064 CF-05368 | issue 10433 | In these 13 tables the PDF prints the table number and title in plain type (ArialMT, checked with the PDF fonts): Tables 9.8.4.2., 9.10.13.1., 9.10.14.4.-B, 9.23.16.7.-B, 9.26.3.1., 9.29.6.1., 9.36.6.3.-B, -D to -G, A-9.11.1.4.-D and D-2.6.1.-B. */
+.table-block[id="nbc.divBV2.part9.sect8.subsect4.art2.table1"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect10.subsect13.art1.table1"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect10.subsect14.art4.table2"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect23.subsect16.art7.table2"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect26.subsect3.art1.table1"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect29.subsect6.art1.table1"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableB"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableD"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableE"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableF"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divBV2.part9.appendix.appnote82.table4"] :is(.table-block__number, .table-block__title),
+.table-block[id="nbc.divB.appendixD.appsect2.subsect6.article1.table2"] :is(.table-block__number, .table-block__title) {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+/* CLAUDE-AUTOFIX CL-063 CF-10691 | issue 2637 | These 13 header cells (Tables 10.3.1.3., 9.32.3.5., 9.32.3.8., 9.36.6.3.-A, -B and -G) are not bold in the PDF: their words are plain and the defined terms in them italic only; each cell was matched by its text in the live page. */
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(2) > :nth-child(1),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(2) > :nth-child(2),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(3) > :nth-child(2),
+.table-block[id="nbc.divB.part10.sect3.subsect1.art3.table1"] thead > tr:nth-child(3) > :nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art5.table1"] thead > tr:nth-child(1) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect32.subsect3.art8.table1"] thead > tr:nth-child(2) > :nth-child(1),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableA"] thead > tr:nth-child(1) > :nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableA"] thead > tr:nth-child(1) > :nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableA"] thead > tr:nth-child(1) > :nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableB"] thead > tr:nth-child(1) > :nth-child(2),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableB"] thead > tr:nth-child(1) > :nth-child(3),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableB"] thead > tr:nth-child(1) > :nth-child(4),
+.table-block[id="nbc.divBV2.part9.sect36.subsect6.art3.tableG"] thead > tr:nth-child(1) > :nth-child(1) {
+  font-weight: var(--typography-font-weights-regular, 400);
 }
 
 .table-block__wrapper {
@@ -394,8 +777,9 @@
   text-align: left;
 }
 
+/* BBC-181 (QA re-open #4): the PDF prints "Notes to Table ...:" in plain type, not bold. */
 .table-block__notes-title {
-  font-weight: var(--typography-font-weights-semibold, 600);
+  font-weight: var(--typography-font-weights-regular, 400);
   color: var(--typography-color-primary, #313132);
   margin-bottom: 0.1rem;
 }
@@ -406,13 +790,15 @@
   color: var(--typography-color-secondary, #6c6c6e);
 }
 
+/* BBC-181 (QA re-open #2): in the Notes list the PDF prints the note numbers (1), (2) ... at normal size on the
+   line, not as superscripts. */
 .table-block__note-label {
-  font-weight: var(--typography-font-weights-semibold, 600);
+  font-weight: var(--typography-font-weights-regular, 400);
   color: var(--typography-color-primary, #313132);
-  font-size: 0.75em;
-  vertical-align: super;
-  line-height: 0;
-  margin-right: 0.2em;
+  font-size: inherit;
+  vertical-align: baseline;
+  line-height: inherit;
+  margin-right: 0.35em;
 }
 
 .table-block__note-content {}
