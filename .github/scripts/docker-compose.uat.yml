@@ -1,0 +1,25 @@
+# The UAT host's compose file. .github/scripts/deploy-uat.sh puts it on the host
+# (/opt/bcbc/docker-compose.yml) on every deploy, next to a .env that holds
+# APP_IMAGE, the image in ECR that the deploy chose.
+#
+# Same shape as the production host's: the container is published on the
+# loopback only, port 9090, and the host's nginx forwards the site's origin
+# hostname to it. docker-compose.yml in the repository root is for local use and
+# builds the image instead.
+services:
+  interactive-bcbc-app:
+    image: ${APP_IMAGE:?APP_IMAGE is not set}
+    container_name: interactive-bcbc-app
+    ports:
+      - "127.0.0.1:9090:8080"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      # 127.0.0.1, not localhost: localhost resolves to ::1 in the image and the
+      # app's nginx listens on IPv4 only, so the check would always fail.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

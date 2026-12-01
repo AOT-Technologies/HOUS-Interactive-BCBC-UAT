@@ -1,0 +1,251 @@
+# Deploy to UAT (uat.buildingcode.aot-technologies.com).
+#
+# The ECR repository bc-buildingcode/app holds the images of every BC application,
+# built for every environment, so every tag starts with the application and the
+# environment: this site's are interactive-uat-sha-<commit> (standard:
+# bc-building-terraform, ecr/README.md).
+#
+# Every push to develop, which is what merging a pull request into develop is,
+# builds the image, pushes it to Amazon ECR and puts it on the UAT host. Nothing
+# else is needed.
+#
+#   build   builds the repository's Dockerfile and pushes
+#           bc-buildingcode/app:interactive-uat-sha-<commit> to ECR
+#   deploy  sends .github/scripts/deploy-uat.sh to the UAT host over AWS Systems
+#           Manager: it pulls the image, restarts the site on it, checks /health
+#           and puts the previous image back if the check fails
+#
+# To redeploy or roll back, run this workflow by hand (Actions -> Deploy to UAT
+# -> Run workflow) with the tag of an image that is already in ECR, for example
+# interactive-uat-sha-a1b2c3d. Left empty, a manual run builds and deploys the branch it
+# is run from.
+#
+# Authentication is OIDC: the jobs run in the GitHub environment `uat`, which
+# holds the variable AWS_ROLE, and that AWS role can reach only the UAT host and
+# the ECR repository. No password or key is stored anywhere. Because this
+# repository is public, restrict the `uat` environment to the develop branch
+# (Settings -> Environments -> uat -> Deployment branches).
+name: Deploy to UAT
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Redeploy an image that is already in ECR, e.g. interactive-uat-sha-a1b2c3d. Leave empty to build and deploy this commit."
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  # One deploy at a time. Not cancel-in-progress: killing a deploy halfway leaves
+  # the host in an unknown state.
+  group: deploy-uat
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: ca-central-1
+  ECR_REPOSITORY: bc-buildingcode/app
+
+jobs:
+  build:
+    name: Build and push to ECR
+    # A manual run with an image tag deploys what is already there and builds nothing.
+    if: inputs.image_tag == ''
+    runs-on: ubuntu-latest
+    environment: uat
+    outputs:
+      image_tag: ${{ steps.meta.outputs.image_tag }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+
+      - name: Work out the image tag
+        id: meta
+        run: |
+          COMMIT=$(git rev-parse HEAD)
+          TAG="interactive-uat-sha-$(git rev-parse --short=7 HEAD)"
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
+          echo "image_tag=$TAG" >> "$GITHUB_OUTPUT"
+          # ECR tags are immutable, so a re-run of the same commit finds its
+          # image already there and reuses it instead of building again.
+          if aws ecr describe-images --repository-name "$ECR_REPOSITORY" \
+               --image-ids imageTag="$TAG" > /dev/null 2>&1; then
+            echo "::notice::${TAG} is already in ECR; reusing it."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/setup-buildx-action@v3
+        if: steps.meta.outputs.exists != 'true'
+
+      - name: Build and push
+        if: steps.meta.outputs.exists != 'true'
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          platforms: linux/amd64
+          # Which repository and commit built the image, readable with docker inspect.
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.meta.outputs.commit }}
+            com.aot.bc.app=interactive
+            com.aot.bc.env=uat
+          tags: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ steps.meta.outputs.image_tag }}
+          cache-from: type=gha
+          # The cache is only a speed-up: a cache-service error must not cancel
+          # a push that has already built the image.
+          cache-to: type=gha,mode=max,ignore-error=true
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Build and push to ECR"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Image | \`${ECR_REPOSITORY}:${{ steps.meta.outputs.image_tag }}\` |"
+            echo "| Commit | \`${GITHUB_SHA}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to the UAT host
+    needs: build
+    # Runs after a build, or when the build was skipped because an image tag
+    # was given. Never after a failed or cancelled build.
+    if: always() && needs.build.result != 'failure' && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    environment: uat
+
+    steps:
+      - name: Check the image tag
+        id: tag
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag || needs.build.outputs.image_tag }}
+        run: |
+          # Read from the environment, never written into the script.
+          if ! printf '%s' "$IMAGE_TAG" | grep -Eq '^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$'; then
+            echo "::error::'$IMAGE_TAG' is not a valid image tag."
+            exit 1
+          fi
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+
+      - name: Check the image exists before touching the host
+        env:
+          IMAGE_TAG: ${{ steps.tag.outputs.image_tag }}
+        run: |
+          # Fail here rather than halfway through a deploy with a pull error.
+          aws ecr describe-images \
+            --repository-name "${ECR_REPOSITORY}" \
+            --image-ids imageTag="${IMAGE_TAG}" \
+            --query 'imageDetails[0].{pushed:imagePushedAt,size:imageSizeInBytes,tags:imageTags}' \
+            --output table
+
+      - name: Find the UAT host
+        id: target
+        run: |
+          # By tag, not a hardcoded id, so rebuilding the host does not silently
+          # break deployments.
+          ID=$(aws ec2 describe-instances \
+            --filters "Name=tag:Project,Values=BC-Building-Code" \
+                      "Name=tag:Environment,Values=uat" \
+                      "Name=instance-state-name,Values=running" \
+            --query 'Reservations[].Instances[].InstanceId' --output text)
+          COUNT=$(echo "$ID" | wc -w)
+          if [ "$COUNT" -ne 1 ]; then
+            echo "::error::expected exactly one running uat host, found ${COUNT}: '$ID'"
+            exit 1
+          fi
+          echo "instance_id=$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy over SSM
+        id: ssm
+        env:
+          IMAGE_URI: ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ steps.tag.outputs.image_tag }}
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          INSTANCE_ID: ${{ steps.target.outputs.instance_id }}
+          IMAGE_TAG: ${{ steps.tag.outputs.image_tag }}
+        run: |
+          # The script and the compose file travel base64-encoded so no quoting
+          # survives the trip, and the script runs under bash (SSM's own shell is sh).
+          SCRIPT_B64=$(base64 -w0 .github/scripts/deploy-uat.sh)
+          COMPOSE_B64=$(base64 -w0 .github/scripts/docker-compose.uat.yml)
+          PARAMS=$(jq -n \
+            --arg b64 "$SCRIPT_B64" \
+            --arg run "IMAGE_URI='${IMAGE_URI}' REGISTRY='${REGISTRY}' REGION='${AWS_REGION}' COMPOSE_B64='${COMPOSE_B64}' bash /tmp/deploy-uat.sh" \
+            '{commands: ["echo " + $b64 + " | base64 -d > /tmp/deploy-uat.sh", $run]}')
+
+          CMD=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --comment "deploy ${IMAGE_TAG} to uat" \
+            --parameters "$PARAMS" \
+            --timeout-seconds 1500 \
+            --query 'Command.CommandId' --output text)
+
+          STATUS=Pending
+          for _ in $(seq 1 180); do
+            STATUS=$(aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in Success|Failed|Cancelled|TimedOut) break ;; esac
+            sleep 10
+          done
+
+          aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" \
+            --query StandardOutputContent --output text
+          ERR=$(aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" \
+            --query StandardErrorContent --output text)
+          [ -n "$ERR" ] && [ "$ERR" != "None" ] && printf 'stderr:\n%s\n' "$ERR"
+
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          if [ "$STATUS" != "Success" ]; then
+            echo "::error::Deploy ${STATUS}. See the output above; the script rolled back where it could."
+            exit 1
+          fi
+
+      - name: Summary
+        if: always()
+        env:
+          IMAGE_TAG: ${{ steps.tag.outputs.image_tag }}
+          STATUS: ${{ steps.ssm.outputs.status }}
+          INSTANCE_ID: ${{ steps.target.outputs.instance_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          {
+            echo "### Deploy to UAT"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Result | ${JOB_STATUS} (command ${STATUS:-not run}) |"
+            echo "| Image | \`${ECR_REPOSITORY}:${IMAGE_TAG}\` |"
+            echo "| Host | \`${INSTANCE_ID:-not found}\` |"
+            echo "| Site | https://uat.buildingcode.aot-technologies.com |"
+          } >> "$GITHUB_STEP_SUMMARY"
