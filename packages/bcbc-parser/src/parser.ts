@@ -129,6 +129,8 @@ interface RawPart {
   type: 'part';
   number: string | number;
   title: string;
+  see_also?: string;
+  see_also_revisions?: Array<{ effective_date: string; content: string }>;
   sections: RawSection[];
   appendix?: RawPartAppendix;
   spectables?: RawSpectables[];
@@ -563,6 +565,8 @@ function parsePartData(raw: RawPart): Part {
     number: String(raw.number),
     title: raw.title,
     type: 'part',
+    ...(typeof raw.see_also === 'string' && raw.see_also.trim() ? { see_also: raw.see_also } : {}),
+    ...(Array.isArray(raw.see_also_revisions) && raw.see_also_revisions.length ? { see_also_revisions: raw.see_also_revisions } : {}),
     sections: raw.sections.map(parseSectionData),
     appendix: raw.appendix ? parsePartAppendixData(raw.appendix) : undefined,
     spectables: spectables?.map(parseSpectablesData),
@@ -649,6 +653,9 @@ function parseStructuredLists(
                 id: item.id,
                 term: item.term,
                 definition: item.definition,
+                ...(Array.isArray(item.revisions) && item.revisions.length > 0
+                  ? { revised: true, revisions: item.revisions }
+                  : {}),
               })),
           });
           break;
