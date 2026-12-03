@@ -661,7 +661,6 @@ describe('TableBlock', () => {
     expect(screen.getByText('Forming Part of Sentence 1.3.1.2.(1)')).toBeInTheDocument();
   });
 
-  // CLAUDE-AUTOFIX CL-028 CF-00876 | issue 2562 | Caption wording as the PDF prints it.
   it.each([
     [['art1.sent1', 'art2.sent1'], 'Forming Part of Sentences 3.1.2.1.(1) and 3.1.2.2.(1)'],
     [['art1.sent3', 'art1.sent4'], 'Forming Part of Sentences 3.1.2.1.(3) and (4)'],
@@ -689,7 +688,6 @@ describe('TableBlock', () => {
     expect(screen.getByText(expected)).toBeInTheDocument();
   });
 
-  // CLAUDE-AUTOFIX CL-028 CF-10563 | issue 2566 | A few tables print "Forming part of" with a lowercase "part" in the PDF.
   it.each([
     ['nbc.divB.part10.sect2.subsect3.art3.table4', 'Forming part of Sentences 10.2.3.3.(1) and (2)'],
     ['nbc.divB.part3.sect1.subsect2.art1.table1', 'Forming Part of Sentences 10.2.3.3.(1) and (2)'],
@@ -753,7 +751,6 @@ describe('TableBlock', () => {
     render(<TableBlock table={table} />);
 
     expect(screen.getByText('Table C-1')).toBeInTheDocument();
-    // CLAUDE-AUTOFIX CL-083 CF-08737 | issue 1457 | The PDF prints no "Forming Part of ..." line under Appendix C/D tables.
     expect(screen.queryByText('Forming Part of Appendix C')).not.toBeInTheDocument();
     expect(screen.getByText('Wind Speeds')).toBeInTheDocument();
   });
@@ -777,7 +774,6 @@ describe('TableBlock', () => {
     expect(screen.getByText('Data')).toBeInTheDocument();
   });
 
-  // CLAUDE-AUTOFIX CL-099 CF-04628 | issue 6746 | Table cells keep the PDF's em dash (PDF Table 3.1.3.1. prints '—', not '-').
   it('keeps em dash table values as printed in the PDF', () => {
     const table: Table = {
       id: 'test-table-dash',
@@ -1256,7 +1252,6 @@ describe('TableBlock', () => {
 
     render(<TableBlock table={table as unknown as Table} />);
 
-    // BBC-186 / BBC-187: single tables print "Table 3.1.8.4." in the PDF, never "Table 3.1.8.4.(2)"
     expect(screen.getByText('Table 1.1.1.1.')).toBeInTheDocument();
     expect(screen.queryByText('Table 1.1.1.1.(5)')).not.toBeInTheDocument();
   });

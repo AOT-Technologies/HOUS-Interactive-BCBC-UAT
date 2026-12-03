@@ -14,7 +14,6 @@
   list-style-type: none;
 }
 
-/* CLAUDE-AUTOFIX CF-03869 | issue 2161 | List labels are text ("(a)", "(1)", "1.") as in the PDF, hung in the left margin like the CSS markers they replace. */
 .structuredList--labelled {
   list-style-type: none;
   padding-left: 2.25rem;
@@ -52,7 +51,6 @@
   margin: 0;
 }
 
-/* CLAUDE-AUTOFIX CL-004 CF-00062 | issue 6961 | Defined terms are italic, not bold, in the PDF. */
 .structuredList--definition .structuredList__term {
   font-weight: var(--typography-font-weights-regular);
   font-style: italic;
@@ -105,7 +103,6 @@ li .structuredList--symbol .structuredList__row--variable {
   display: contents;
 }
 
-/* CLAUDE-AUTOFIX CL-057 CF-00798 | issue 559 | Organizations are plain lines, as in the PDF. */
 .structuredList__organization-row {
   margin: 0 0 0.75rem;
   text-indent: 1.5rem;

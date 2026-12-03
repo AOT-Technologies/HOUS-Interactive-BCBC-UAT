@@ -138,7 +138,6 @@ const renderFormattedText = (
     // Legacy placeholders used in some table content
     .replace(/<>/g, '<italic>')
     .replace(/<\/>/g, '</italic>')
-    // CLAUDE-AUTOFIX CL-099 CF-04628 | issue 6746 | Keep the PDF's em/en dashes in table cells (only repair mojibake to the right dash).
     .replace(/â€”/g, '—')
     .replace(/â€“/g, '–');
 
@@ -581,9 +580,6 @@ const getResolvedTableNumber = (table: TableWithRawSupport, siblingTableCount?: 
   const formingPartEntries = table.formingPart ?? table.forming_part;
   const articleRef = buildArticleReference(table.id);
   if (articleRef) {
-    // BBC-186 / BBC-187: a single table is numbered after its Article only (Table 3.1.6.3., Table 3.1.8.4.),
-    // as in the PDF. Sentence suffixes such as Table 1.1.1.1.(5) apply only when an Article holds several
-    // tables; ArticleBlock computes those and passes them in as tableNumberOverride.
     return articleRef;
   }
 
@@ -653,7 +649,6 @@ const formatFormingPartLabel = (reference: ParsedInternalReference): string | nu
   return null;
 };
 
-// CLAUDE-AUTOFIX CL-028 CF-00876 | issue 2562 | The PDF writes the "Forming Part of" caption with a plural pretext ("Sentences X and Y"), no comma before the last "and", and no repeated article number.
 type FormingPartItem = {
   kind: 'Article' | 'Sentence' | 'Clause' | 'Subclause';
   article: string;
@@ -726,7 +721,6 @@ const formatFormingPartItems = (items: FormingPartItem[]): string => {
       joinWithAnd([`${group.article}.${group.tails[0]}`, ...group.tails.slice(1)])
     );
     const hasGroupWithSeveralItems = groups.some((group) => group.tails.length > 1);
-    // CLAUDE-AUTOFIX CL-092 CF-10562 | issue 1451 | With 3 or more numbers the PDF separates them with commas and puts "and" (", and" after a group that has its own "and") only before the last one.
     const body =
       groupTexts.length === 1
         ? groupTexts[0]
@@ -738,7 +732,6 @@ const formatFormingPartItems = (items: FormingPartItem[]): string => {
     return `${pretext} ${body}`;
   });
 
-  // CLAUDE-AUTOFIX CL-092 CF-10540 | issue 1398 | Runs (Sentences ..., Clause ..., Article ...) are separated by commas; "and" comes only before the last run, as in the PDF.
   return texts.reduce((text, next, index) =>
     index === 0
       ? next
@@ -746,7 +739,6 @@ const formatFormingPartItems = (items: FormingPartItem[]): string => {
   );
 };
 
-// CLAUDE-AUTOFIX CL-028 CF-10563 | issue 2566 | The PDF prints the caption as "Forming part of ..." with a lowercase "part" in these 13 tables (checked over the whole PDF); every other table has "Forming Part of ...".
 const LOWERCASE_FORMING_PART_TABLE_IDS = new Set<string>([
   'nbc.divA.part1.sect1.subsect1.art1.table1',
   'nbc.divA.part1.sect1.subsect1.art1.table2',
@@ -761,9 +753,9 @@ const LOWERCASE_FORMING_PART_TABLE_IDS = new Set<string>([
   'nbc.divB.part10.sect2.subsect3.art3.table9',
   'nbc.divB.part10.sect2.subsect3.art3.table10',
   'nbc.divBV2.part9.sect32.subsect3.art8.table1',
+  'nbc.divBV2.part9.sect37.subsect1.art3.table1',
 ]);
 
-// CLAUDE-AUTOFIX CL-090 CF-01778 | issue 1392 | Appendix Note tables that print no "Forming Part of ..." line in the PDF (pp. 733-734).
 const NO_FORMING_PART_TABLE_IDS = new Set<string>([
   'nbc.divBV2.part9.appendix.appnote134b.table1',
   'nbc.divBV2.part9.appendix.appnote134c.table1',
@@ -775,7 +767,6 @@ const formatFormingPartText = (formingPart: FormingPartReference[] | undefined):
     return null;
   }
 
-  // CLAUDE-AUTOFIX CL-028 CF-00876 | issue 2562 | Use the PDF wording when every entry is an article, sentence, clause or subclause; anything else keeps the old wording below.
   const pdfStyleItems: FormingPartItem[] = [];
   let allPdfStyle = true;
   for (const entry of formingPart) {
@@ -820,7 +811,6 @@ const getTableNumberDisplay = (tableNumber: string): string => {
     return normalized.endsWith('.') || normalized.endsWith(')') ? normalized : `${normalized}.`;
   }
 
-  // CLAUDE-AUTOFIX CF-08042 | issue 5106 | A number that already ends with a period (e.g. from Note A-Table 9.11.1.4. or A-9.23.13.) gets no second period, as in the PDF.
   const omitTrailingDot =
     normalized.endsWith('.') ||
     normalized.endsWith(')') ||
@@ -1538,8 +1528,6 @@ export const TableBlock: React.FC<TableBlockProps> = ({
     return true;
   });
   const formingPartEntries = rawTable.formingPart ?? rawTable.forming_part;
-  // CLAUDE-AUTOFIX CL-089 CF-08525 | issue 737 | Untitled worked-example tables in appendix Notes have no "Table A-..." caption in the PDF, so none is invented.
-  // CLAUDE-AUTOFIX CL-098 CF-10784 | issue 551 | An untitled table placed directly in a Note (A-9.23.13.) has no "Table A-..." caption in the PDF either.
   const isUntitledExampleTable =
     /\.(?:example\d+|appnote\d+)\.table\d+$/i.test(rawTable.id ?? '') && !(typeof resolvedTitle === 'string' && resolvedTitle.trim());
   const tableNumber = isUntitledExampleTable
@@ -1547,8 +1535,6 @@ export const TableBlock: React.FC<TableBlockProps> = ({
     : tableNumberOverride ?? getResolvedTableNumber(rawTable, appendixSiblingTableCount);
   const tableNumberDisplay = tableNumber ? getTableNumberDisplay(tableNumber) : null;
   const tableNotesHeading = tableNumberDisplay ? `Notes to ${tableNumberDisplay}:` : 'Table notes';
-  // CLAUDE-AUTOFIX CL-083 CF-08737 | issue 1457 | The PDF prints no "Forming Part of ..." line under any Appendix C or D table (checked PDF pp. 1560-1640), so none is shown there.
-  // CLAUDE-AUTOFIX CL-090 CF-01778 | issue 1392 | A table forming part of an appendix Note reads "Forming Part of Note A-3.2.6.6.(1)" (note number, not "Article 3."); Tables A-9.23.13.7.(3) and (4)-A/-B have no such line in the PDF.
   const appnoteFormingPartNumber =
     formingPartEntries?.length === 1 &&
     /\.appendix\.appnote[A-Za-z0-9]+$/.test(formingPartEntries[0]?.target ?? '') &&
@@ -1681,7 +1667,6 @@ export const TableBlock: React.FC<TableBlockProps> = ({
   // for height matching.
   const pinnedHeaderFirstColRows = useMemo(() => {
     if (!usesSplitScrollLayout) return [];
-    // CLAUDE-AUTOFIX CL-100 CF-01199 | issue 6654 | A first header cell spanning several columns (Table 3.2.3.1.-C "Exposing Building Face") cannot be pinned into column 0 without being drawn twice, so no overlay then.
     let col0Covered = 0;
     for (const row of displayHeaderRows) {
       if (col0Covered > 0) { col0Covered -= 1; continue; }

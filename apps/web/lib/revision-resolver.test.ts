@@ -138,6 +138,100 @@ describe('resolveSectionForEffectiveDate', () => {
     expect(clause.number).toBe('a');
   });
 
+  it('shows no clauses before the revision that added them, and the clauses from then on', () => {
+    const clauses = [
+      { id: 'clause-1', type: 'clause', letter: 'a', text: 'first clause' },
+      { id: 'clause-2', type: 'clause', letter: 'b', text: 'second clause' },
+    ];
+    const makeSection = () =>
+      ({
+        id: 'sec-1',
+        type: 'section',
+        number: 1,
+        title: 'Section',
+        subsections: [
+          {
+            id: 'sub-1',
+            type: 'subsection',
+            number: 1,
+            title: 'Subsection',
+            articles: [
+              {
+                id: 'art-1',
+                type: 'article',
+                number: 1,
+                title: 'Article',
+                content: [
+                  {
+                    id: 'sent-1',
+                    type: 'sentence',
+                    number: 1,
+                    text: 'shall conform to',
+                    clauses,
+                    revisions: [
+                      { type: 'original', effective_date: '2024-03-08', text: 'shall conform to the Act.' },
+                      { type: 'revision', effective_date: '2024-05-24', text: 'shall conform to', clauses },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }) as any;
+
+    const before = resolveSectionForEffectiveDate(makeSection(), '2024-04-05').subsections[0].articles[0].content[0];
+    expect(before.text).toBe('shall conform to the Act.');
+    expect(before.content).toBeUndefined();
+
+    const after = resolveSectionForEffectiveDate(makeSection(), '2025-06-16').subsections[0].articles[0].content[0];
+    expect(after.text).toBe('shall conform to');
+    expect(after.content.map((c: any) => c.number)).toEqual(['a', 'b']);
+  });
+
+  it('keeps the clauses of a revision that has its own clauses', () => {
+    const early = [{ id: 'clause-1', type: 'clause', letter: 'a', text: 'early clause' }];
+    const late = [{ id: 'clause-1', type: 'clause', letter: 'a', text: 'late clause' }];
+    const section = {
+      id: 'sec-1',
+      type: 'section',
+      number: 1,
+      title: 'Section',
+      subsections: [
+        {
+          id: 'sub-1',
+          type: 'subsection',
+          number: 1,
+          title: 'Subsection',
+          articles: [
+            {
+              id: 'art-1',
+              type: 'article',
+              number: 1,
+              title: 'Article',
+              content: [
+                {
+                  id: 'sent-1',
+                  type: 'sentence',
+                  number: 1,
+                  text: 'Text',
+                  clauses: late,
+                  revisions: [
+                    { type: 'original', effective_date: '2024-03-08', text: 'Text', clauses: early },
+                    { type: 'revision', effective_date: '2024-05-24', text: 'Text', clauses: late },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    } as any;
+
+    const sentence = resolveSectionForEffectiveDate(section, '2024-03-08').subsections[0].articles[0].content[0];
+    expect(sentence.content.map((c: any) => c.text)).toEqual(['early clause']);
+  });
+
   it('preserves content node type when revision.type exists (table should stay table)', () => {
     const section = {
       id: 'sec-1',

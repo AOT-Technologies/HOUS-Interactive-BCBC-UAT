@@ -39,6 +39,22 @@ p {
   margin-top: var(--layout-margin-medium);
 }
 
+sub:not([class]),
+sup:not([class]) {
+  position: relative;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sub:not([class]) {
+  bottom: -0.25em;
+}
+
+sup:not([class]) {
+  top: -0.5em;
+}
+
 a[data-skip-link-footer] {
   display: none;
   visibility: hidden;
