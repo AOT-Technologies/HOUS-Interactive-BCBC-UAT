@@ -2,7 +2,6 @@ import React from 'react';
 import type { StructuredList } from '@bc-building-code/bcbc-parser';
 import './StructuredListBlock.css';
 
-// CLAUDE-AUTOFIX CF-03869 | issue 2161 | The PDF prints the labels of these lists as text ("(a)", "(1)", "1.", "(i)", "A.", "a)"), so the website writes them as text instead of drawing CSS markers; each list was checked against the PDF and is found by the start of its first item. Lists not listed here (e.g. the Appendix D clause lists the PDF labels "a)", "i)") keep the CSS markers.
 const TEXT_LABELS: Array<[string, string]> = [
   // "(1)", "(2)": Notes A-3.8.2.5., A-5.4.1.1.(3), A-9.10.13.2.(1) and the A-9.25.5.2. references.
   ['be not less than 2 600 mm wide', '(n)'],
@@ -24,7 +23,6 @@ const TEXT_LABELS: Array<[string, string]> = [
   ['Determine for each storey the span', '(a)'],
   ['sum_{1} = 6 + 6 = 12 m', '(a)'],
   ['For a 3.5 kPa specified snow load', '(a)'],
-  // CLAUDE-AUTOFIX CL-097 CF-02954 | issue 1551 | The design-review list of Note A-4.1.8.19.(2) is labelled (a) to (e), as in the PDF (p. 629).
   ['site-specific spectra,', '(a)'],
   // "A.", "B.": Note A-9.36.2.4.(1); "a)", "b)": Article D-2.6.6.; "(i)", "(ii)": Note A-9.36.2.4.(1) example.
   ['calculate the effective thermal resistance', 'A.'],
@@ -35,7 +33,6 @@ const TEXT_LABELS: Array<[string, string]> = [
 function listLabel(type: string, items: Array<{ content?: string }>, index: number): string | null {
   const first = (items[0]?.content ?? '').trim();
   const entry = TEXT_LABELS.find(([prefix]) => first.startsWith(prefix));
-  // Every reference list in the PDF is labelled (1), (2) ...
   const format = entry ? entry[1] : type === 'bibliography' ? '(n)' : null;
   const letter = String.fromCharCode(97 + index);
   const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'][index] ?? String(index + 1);
@@ -130,7 +127,6 @@ export const StructuredListBlock: React.FC<StructuredListBlockProps> = ({
       return (
         <dl className={`structuredList structuredList--${list.type}`}>
           {list.items.map((item, index) => {
-            // CLAUDE-AUTOFIX CL-094 CF-06000 | issue 1810 | Items given only as "AFUE= annual fuel ..." text (table notes to Tables 9.36.3.10. and 9.36.4.2.) are split at "=" so the symbol and its meaning show, as in the PDF.
             const rawContent = (item as { content?: string }).content;
             const splitAt = item.symbol === undefined && item.description === undefined && rawContent ? rawContent.indexOf('=') : -1;
             const symbol = splitAt > 0 ? rawContent!.slice(0, splitAt).trim() : item.symbol ?? '';
@@ -161,7 +157,6 @@ export const StructuredListBlock: React.FC<StructuredListBlockProps> = ({
     case 'organization':
       return (
         <div className="structuredList structuredList--organization">
-          {/* CLAUDE-AUTOFIX CL-057 CF-00798 | issue 559 | The PDF prints each organization as one plain line: "ABBR  Full name ( www.example.org)", with no table, caption or column headings. */}
           {list.items.map((item, index) => (
             <p key={item.id || `${list.type}-${index}`} className="structuredList__organization-row">
               <span className="structuredList__organization-abbreviation">{item.abbreviation}</span>
@@ -182,7 +177,6 @@ export const StructuredListBlock: React.FC<StructuredListBlockProps> = ({
     case 'bibliography':
       return (
         <div className="structuredList structuredList--bibliography">
-          {/* CLAUDE-AUTOFIX CL-096 CF-10780 | issue 503 | The bibliography lead-in "References:" is plain text in the PDF (p. 1380), not bold. */}
           {list.header ? (
             <p className="structuredList__bibliography-header">{list.header}</p>
           ) : null}

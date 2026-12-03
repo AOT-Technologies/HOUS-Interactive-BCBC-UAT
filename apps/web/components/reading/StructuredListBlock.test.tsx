@@ -5,7 +5,6 @@ import type { StructuredList } from '@bc-building-code/bcbc-parser';
 import { StructuredListBlock } from './StructuredListBlock';
 
 describe('StructuredListBlock organization list', () => {
-  // CLAUDE-AUTOFIX CL-057 CF-00798 | issue 559 | Organizations are plain lines like the PDF, not a table.
   it('renders each organization as a plain line like the PDF', () => {
     const list = {
       type: 'organization',

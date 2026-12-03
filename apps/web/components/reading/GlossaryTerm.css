@@ -104,6 +104,7 @@
 .glossary-tooltip__term {
   display: block;
   font-weight: 700;
+  font-style: italic;
   margin-bottom: 4px;
 }
 

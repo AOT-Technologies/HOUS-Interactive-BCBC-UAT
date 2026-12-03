@@ -2,7 +2,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0;
-  margin-bottom: var(--layout-margin-small);
+  margin-bottom: 0;
   min-width: 0;
 }
 
@@ -38,6 +38,6 @@
 
 .clauseNestedContent {
   margin-left: var(--layout-margin-medium);
-  margin-top: var(--layout-margin-small);
+  margin-top: 0;
   min-width: 0;
 }

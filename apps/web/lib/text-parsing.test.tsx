@@ -232,7 +232,7 @@ describe('parseTextWithMarkers - objective-based code references', () => {
     expect(crossRefs[2].props.displayText).toBe('(22)');
   });
 
-  it('drops the space before a table-note marker so it sits right after its value (BBC-181)', () => {
+  it('drops the space before a table-note marker so it sits right after its value', () => {
     const nodes = parseTextWithMarkers(
       '1 [REF:table-note:nbc.divB.part3.sect1.subsect3.art1.table1.note3]',
       [],

@@ -33,7 +33,6 @@ export const SubsectionBlock: React.FC<SubsectionBlockProps> = ({
     titleText = '';
   }
 
-  // CLAUDE-AUTOFIX CL-067 CF-00874 | issue 2900 | The PDF prints "(See Note ...)" after the subsection title; the JSON has it as see_also.
   const seeAlsoText = (subsection as Subsection & { see_also?: string }).see_also?.trim();
 
   return (
