@@ -4,7 +4,36 @@
  * Filters content based on effective date to show the correct revision
  */
 
-import type { Sentence, Clause, Subclause, Revision } from './types';
+import type { Sentence, Clause, Subclause, Revision, Definition } from './types';
+
+export function getDefinitionForDate(
+  definition: Definition,
+  effectiveDate?: string
+): Definition | null {
+  if (!effectiveDate || !Array.isArray(definition.revisions) || definition.revisions.length === 0) {
+    return definition;
+  }
+
+  const applicable = definition.revisions
+    .filter((rev) => (rev.effective_date || '') <= effectiveDate)
+    .sort((a, b) =>
+      (b.effective_date || '').localeCompare(a.effective_date || '') ||
+      (b.sequence ?? 0) - (a.sequence ?? 0)
+    )[0];
+
+  if (!applicable) {
+    // The date is before every version: the definition was not in the Code yet.
+    return null;
+  }
+
+  const term = (applicable.term || '').trim();
+  const text = (applicable.definition || '').trim();
+  if (!term && !text) {
+    return null;
+  }
+
+  return { ...definition, term: term || definition.term, definition: text || definition.definition };
+}
 
 /**
  * Get the text content for a node based on effective date

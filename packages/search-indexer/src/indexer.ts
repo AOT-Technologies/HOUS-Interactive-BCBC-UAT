@@ -1273,6 +1273,7 @@ function processGlossary(
       path: 'Glossary',
       breadcrumbs: ['Glossary'],
       urlPath: `/glossary/${entry.id}`,
+      definitionMarkup: entry.definition,
       hasAmendment: false,
       hasInternalRefs: false,
       hasExternalRefs: false,

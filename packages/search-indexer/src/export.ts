@@ -48,7 +48,8 @@ export function exportDocuments(
   documents: SearchDocument[],
   prettyPrint: boolean = false
 ): string {
-  return JSON.stringify(documents, null, prettyPrint ? 2 : undefined);
+  const searchDocuments = documents.map(({ definitionMarkup: _definitionMarkup, ...doc }) => doc);
+  return JSON.stringify(searchDocuments, null, prettyPrint ? 2 : undefined);
 }
 
 /**
@@ -142,7 +143,7 @@ export function exportGlossaryMap(
     glossaryMap[key] = {
       id: doc.id,
       term: doc.title,
-      definition: doc.text,
+      definition: doc.definitionMarkup ?? doc.text,
     };
   }
   
