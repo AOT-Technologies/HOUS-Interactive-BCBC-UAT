@@ -445,10 +445,14 @@
   vertical-align: super;
 }
 .table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] thead > tr:nth-child(1) > :nth-child(2) .cross-reference-link,
-.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] thead > tr:nth-child(1) > :nth-child(2) .cross-reference-link {
-  font-size: 0.5em;
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] thead > tr:nth-child(1) > :nth-child(2) .cross-reference-link,
+.table-block[id="nbc.divB.part5.sect9.subsect1.art1.table1"] tbody .cross-reference-link {
+  font-size: 0.6em;
   font-weight: var(--typography-font-weights-regular, 400);
+  line-height: 1;
   vertical-align: baseline;
+  position: relative;
+  top: -0.1em;
 }
 .table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .compound-ref::before,
 .table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .compound-ref::before,
@@ -492,11 +496,6 @@
 .table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .table-block__title {
   max-inline-size: 100%;
   text-wrap: wrap;
-}
-.table-block[id="nbc.divB.part5.sect9.subsect1.art1.table1"] tbody .cross-reference-link {
-  font-size: 0.5em;
-  font-weight: var(--typography-font-weights-regular, 400);
-  vertical-align: baseline;
 }
 
 .table-block__wrapper {
