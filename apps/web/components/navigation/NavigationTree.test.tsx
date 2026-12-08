@@ -10,6 +10,13 @@ vi.mock('@/stores/navigation-store', () => ({
   NavigationNode: {} as any,
 }));
 
+let mockSelectedDate: string | null = null;
+vi.mock('@/stores/amendment-date-store', () => ({
+  useAmendmentDateStore: vi.fn((selector: (state: { selectedDate: string | null }) => unknown) =>
+    selector({ selectedDate: mockSelectedDate })
+  ),
+}));
+
 // Mock Next.js navigation
 vi.mock('next/navigation', () => ({
   usePathname: vi.fn(() => '/code/test'),
@@ -76,6 +83,7 @@ describe('NavigationTree', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockSelectedDate = null;
 
     // Default mock implementation
     (useNavigationStore as any).mockReturnValue({
@@ -131,6 +139,41 @@ describe('NavigationTree', () => {
       render(<NavigationTree className="custom-class" />);
       const tree = screen.getByTestId(TESTID_NAV_TREE);
       expect(tree).toHaveClass('custom-class');
+    });
+
+    it('leaves out items that come into force after the chosen date', () => {
+      const added: NavigationNode = {
+        id: 'part-4',
+        number: '4',
+        title: 'Part 4',
+        type: 'part',
+        path: '/division-b/part-4',
+        effective_from: '2024-08-27',
+      };
+      const tree = mockNavigationTree.map((node) =>
+        node.id === 'division-b' ? { ...node, children: [...node.children!, added] } : node
+      );
+      (useNavigationStore as any).mockReturnValue({
+        navigationTree: tree,
+        expandedNodes: new Set<string>(['division-b']),
+        currentPath: '',
+        toggleNode: mockToggleNode,
+        setCurrentPath: mockSetCurrentPath,
+        loading: false,
+        searchQuery: '',
+        filteredTree: [],
+        matchingNodeIds: new Set<string>(),
+      });
+
+      mockSelectedDate = '2024-03-08';
+      const { unmount } = render(<NavigationTree />);
+      expect(screen.getByText('Part 3')).toBeInTheDocument();
+      expect(screen.queryByText('Part 4')).not.toBeInTheDocument();
+      unmount();
+
+      mockSelectedDate = '2024-08-27';
+      render(<NavigationTree />);
+      expect(screen.getByText('Part 4')).toBeInTheDocument();
     });
 
     it('should have proper ARIA label', () => {

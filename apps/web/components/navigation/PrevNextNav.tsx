@@ -4,8 +4,10 @@ import { useMemo, useEffect, useCallback } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Button from '@repo/ui/button';
 import { useNavigationStore, NavigationNode } from '@/stores/navigation-store';
+import { useAmendmentDateStore } from '@/stores/amendment-date-store';
 import { TESTID_PREV_BUTTON, TESTID_NEXT_BUTTON } from '@repo/constants/src/testids';
 import { formatNavigationNodeTitle } from '../../lib/title-formatting';
+import { navigationNodesInForce } from '../../lib/revision-resolver';
 import './PrevNextNav.css';
 
 interface PrevNextNavProps {
@@ -51,6 +53,7 @@ export function PrevNextNav({ className = '', onPrevClick, onNextClick }: PrevNe
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { navigationTree, currentPath, setCurrentPath } = useNavigationStore();
+  const selectedDate = useAmendmentDateStore((state) => state.selectedDate);
 
   const buildTargetUrl = useCallback(
     (path: string): string => {
@@ -93,11 +96,11 @@ export function PrevNextNav({ className = '', onPrevClick, onNextClick }: PrevNe
     };
     
     if (navigationTree && navigationTree.length > 0) {
-      flatten(navigationTree);
+      flatten(navigationNodesInForce(navigationTree, selectedDate));
     }
-    
+
     return nodes;
-  }, [navigationTree]);
+  }, [navigationTree, selectedDate]);
 
   /**
    * Find current node and calculate previous/next nodes at the same hierarchy level

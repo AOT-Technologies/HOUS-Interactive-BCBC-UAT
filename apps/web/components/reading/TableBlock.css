@@ -444,27 +444,59 @@
   line-height: 0;
   vertical-align: super;
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] thead > tr:nth-child(1) > :nth-child(2) .cross-reference-link,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] thead > tr:nth-child(1) > :nth-child(2) .cross-reference-link {
+  font-size: 0.5em;
+  font-weight: var(--typography-font-weights-regular, 400);
+  vertical-align: baseline;
+}
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .compound-ref::before,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .compound-ref::before,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] .compound-ref::before {
   content: '[';
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .compound-ref::after,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .compound-ref::after,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] .compound-ref::after {
   content: ']';
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .compound-ref__space,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .compound-ref__space,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] .compound-ref__space {
   display: none;
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .cross-reference-list__space,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .cross-reference-list__space,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] .cross-reference-list__space {
   display: none;
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] thead .table-block__header-cell,
+.table-block[id="nbc.divB.part5.sect9.subsect1.art1.table1"] thead .table-block__header-cell,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] thead .table-block__header-cell,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] thead .table-block__header-cell {
   text-align: left;
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] tbody .table-block__cell--first-col,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] tbody .table-block__cell--first-col,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] tbody .table-block__cell--first-col {
   text-align: left;
   vertical-align: top;
 }
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .table-block__notes-title,
+.table-block[id="nbc.divB.part5.sect9.subsect1.art1.table1"] .table-block__notes-title,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .table-block__notes-title,
 .table-block[id="nbc.divB.part6.sect10.subsect1.art1.table1"] .table-block__notes-title {
   font-weight: var(--typography-font-weights-bold, 700);
+}
+.table-block[id="nbc.divB.part5.sect10.subsect1.art1.table1"] .table-block__title,
+.table-block[id="nbc.divB.part4.sect5.subsect1.art1.table1"] .table-block__title {
+  max-inline-size: 100%;
+  text-wrap: wrap;
+}
+.table-block[id="nbc.divB.part5.sect9.subsect1.art1.table1"] tbody .cross-reference-link {
+  font-size: 0.5em;
+  font-weight: var(--typography-font-weights-regular, 400);
+  vertical-align: baseline;
 }
 
 .table-block__wrapper {

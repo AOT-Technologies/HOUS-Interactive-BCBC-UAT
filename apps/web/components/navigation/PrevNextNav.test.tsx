@@ -11,6 +11,13 @@ vi.mock('@/stores/navigation-store', () => ({
   NavigationNode: {} as any,
 }));
 
+let mockSelectedDate: string | null = null;
+vi.mock('@/stores/amendment-date-store', () => ({
+  useAmendmentDateStore: vi.fn((selector: (state: { selectedDate: string | null }) => unknown) =>
+    selector({ selectedDate: mockSelectedDate })
+  ),
+}));
+
 // Mock the Button component
 vi.mock('@repo/ui/button', () => ({
   __esModule: true,
@@ -108,6 +115,7 @@ describe('PrevNextNav', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockSelectedDate = null;
   });
 
   const mockStore = (overrides: Partial<ReturnType<typeof useNavigationStore>> = {}) => {
@@ -198,6 +206,24 @@ describe('PrevNextNav', () => {
       expect(nextButton).not.toBeDisabled();
       expect(nextButton).toHaveTextContent('Article 1.1.1.2');
       expect(nextButton).toHaveTextContent('Purpose');
+    });
+
+    it('skips an item that comes into force after the chosen date', () => {
+      const tree = JSON.parse(JSON.stringify(mockNavigationTree));
+      tree[0].children[0].children[0].children[0].children[1].effective_from = '2024-08-27';
+      mockStore({
+        navigationTree: tree,
+        currentPath: '/code/division-a/part-1/section-1-1/subsection-1-1-1/article-1-1-1-1',
+      });
+
+      mockSelectedDate = '2024-03-08';
+      const { unmount } = render(<PrevNextNav />);
+      expect(screen.getByTestId(TESTID_NEXT_BUTTON)).toBeDisabled();
+      unmount();
+
+      mockSelectedDate = '2024-08-27';
+      render(<PrevNextNav />);
+      expect(screen.getByTestId(TESTID_NEXT_BUTTON)).toHaveTextContent('Purpose');
     });
 
     it('should disable next button at last article', () => {
