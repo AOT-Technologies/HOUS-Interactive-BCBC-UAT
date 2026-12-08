@@ -53,6 +53,11 @@ import {
   type RawContentChunk,
 } from '../packages/content-chunker/src/index.js';
 
+import {
+  collectAddedNodeDates,
+  markNavigationNodesWithEffectiveDates,
+} from '../apps/web/lib/revision-resolver.js';
+
 // Get directory paths
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -449,9 +454,9 @@ async function generateQuickAccess(document: BCBCDocument, rawData: any, outputD
   
   try {
     const metadata = extractMetadata(document);
-    const navigationTreeWithAppendices = injectPartAppendixNodes(
-      metadata.navigationTree,
-      rawData
+    const navigationTreeWithAppendices = markNavigationNodesWithEffectiveDates(
+      injectPartAppendixNodes(metadata.navigationTree, rawData),
+      collectAddedNodeDates(rawData)
     );
     
     // Extract functional statements and objectives from raw data

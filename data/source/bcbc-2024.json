@@ -2,7 +2,7 @@
  { "document_type" : "bc_building_code",
   "version" : "2020",
   "canonical_version" : "1.0",
-  "generated_timestamp" : "2026-12-03T13:50:46.5916929+05:30",
+  "generated_timestamp" : "2026-12-08T12:14:56.2176885+05:30",
   "metadata" : 
   { "title" : "National Building Code of Canada 2020",
    "subtitle" : "Volume 1",
@@ -74436,7 +74436,7 @@
                   "type" : "clause",
                   "letter" : "d",
                   "source" : "bc",
-                  "text" : "seniors' residences, or" },
+                  "text" : "seniors’ residences, or" },
                  
                  { "id" : "nbc.divB.part3.sect2.subsect10.art1.sent4.clause5",
                   "type" : "clause",
@@ -74772,7 +74772,7 @@
                     "type" : "clause",
                     "letter" : "d",
                     "source" : "bc",
-                    "text" : "seniors' residences, or" },
+                    "text" : "seniors’ residences, or" },
                    
                    { "id" : "nbc.divB.part3.sect2.subsect10.art1.sent4.clause5",
                     "type" : "clause",
@@ -83014,21 +83014,21 @@
                      [ 
                       { "type" : "text",
                        "value" : "[REF:term:fr-rtnc-:Fire-Resistance Rating] of [REF:term:fr-prtn:Fire Separation] Required for Floor Assembly" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "Minimum [REF:term:fr-rtnc-:Fire-Resistance Rating] of [REF:term:vrtcl-rv:Vertical Service Space] for Elevator Hoistway" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "Minimum [REF:term:fr-rtnc-:Fire-Resistance Rating] of [REF:term:vrtcl-rv:Vertical Service Space] for Dumbwaiters" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" } ] } ],
                  "body_rows" : 
                  [ 
@@ -83040,21 +83040,21 @@
                      [ 
                       { "type" : "text",
                        "value" : "less than 45 min" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "45 min" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "—" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" } ] },
                   
                   { "id" : "nbc.divB.part3.sect5.subsect3.art1.table1.row3",
@@ -83065,21 +83065,21 @@
                      [ 
                       { "type" : "text",
                        "value" : "45 min" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "45 min" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "45 min" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" } ] },
                   
                   { "id" : "nbc.divB.part3.sect5.subsect3.art1.table1.row4",
@@ -83090,21 +83090,21 @@
                      [ 
                       { "type" : "text",
                        "value" : "1 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "1 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "45 min" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" } ] },
                   
                   { "id" : "nbc.divB.part3.sect5.subsect3.art1.table1.row5",
@@ -83115,21 +83115,21 @@
                      [ 
                       { "type" : "text",
                        "value" : "1.5 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "1.5 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "1 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" } ] },
                   
                   { "id" : "nbc.divB.part3.sect5.subsect3.art1.table1.row6",
@@ -83140,21 +83140,21 @@
                      [ 
                       { "type" : "text",
                        "value" : "2 h or more" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "2 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
                        "value" : "1 h" } ],
-                     "align" : "center",
+                     "align" : "left",
                      "valign" : "middle" } ] } ] } },
                
                { "id" : "nbc.divB.part3.sect5.subsect3.art1.sent2",
@@ -168446,82 +168446,7 @@
                { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent1",
                 "type" : "sentence",
                 "number" : 1,
-                "text" : "Other fenestration assemblies and their components shall be designed and constructed in accordance with [REF:internal:nbc.divB.part5.sect6:long]" },
-               
-               { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent2",
-                "type" : "sentence",
-                "number" : 2,
-                "text" : "Except as provided in [REF:internal:nbc.divB.part5.sect9.subsect3.art5.sent4:short] , other fenestration assemblies and their components not covered in [REF:internal:nbc.divB.part5.sect9.subsect2.art2:long] shall resist water penetration when tested in accordance with",
-                "clauses" : 
-                [ 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent2.clause1",
-                  "type" : "clause",
-                  "letter" : "a",
-                  "text" : "ASTM E331, “Standard Test Method for Water Penetration of Exterior Windows, Skylights, Doors, and Curtain Walls by Uniform Static Air Pressure Difference,” or" },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent2.clause2",
-                  "type" : "clause",
-                  "letter" : "b",
-                  "text" : "ASTM E547, “Standard Test Method for Water Penetration of Exterior Windows, Skylights, Doors, and Curtain Walls by Cyclic Static Air Pressure Difference.”" } ],
-                "see_also" : 
-                [ 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent2.seealso",
-                  "content" : "(See [REF:internal:nbc.divB.part5.appendix.appnote53:short] .)" } ] },
-               
-               { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent3",
-                "type" : "sentence",
-                "number" : 3,
-                "text" : "Tests referred to in [REF:internal:nbc.divB.part5.sect9.subsect3.art5.sent2:short] shall be carried out at the driving rain wind pressure as calculated in accordance with CSA A440S1, “Canadian Supplement to AAMA\/WDMA\/CSA 101\/I.S.2\/A440-17, North American Fenestration Standard\/Specification for windows, doors, and skylights.” (See [REF:internal:nbc.divB.part5.appendix.appnote54:short] .)" },
-               
-               { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4",
-                "type" : "sentence",
-                "number" : 4,
-                "text" : "The following systems need not comply with [REF:internal:nbc.divB.part5.sect9.subsect3.art5.sent2:short] :",
-                "clauses" : 
-                [ 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause1",
-                  "type" : "clause",
-                  "letter" : "a",
-                  "text" : "interior windows and interior doors," },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause2",
-                  "type" : "clause",
-                  "letter" : "b",
-                  "text" : "vehicular access doors (garage doors)," },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause3",
-                  "type" : "clause",
-                  "letter" : "c",
-                  "text" : "storm windows and storm doors," },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause4",
-                  "type" : "clause",
-                  "letter" : "d",
-                  "text" : "commercial entrance systems," },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause5",
-                  "type" : "clause",
-                  "letter" : "e",
-                  "text" : "revolving doors," },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause6",
-                  "type" : "clause",
-                  "letter" : "f",
-                  "text" : "smoke and relief air vents," },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause7",
-                  "type" : "clause",
-                  "letter" : "g",
-                  "text" : "site-built door systems, and" },
-                 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.clause8",
-                  "type" : "clause",
-                  "letter" : "h",
-                  "text" : "commercial steel doors." } ],
-                "see_also" : 
-                [ 
-                 { "id" : "nbc.divB.part5.sect9.subsect3.art5.sent4.seealso",
-                  "content" : "(See [REF:internal:nbc.divB.part5.appendix.appnote55:short] .)" } ] } ] } ] },
+                "text" : "Other fenestration assemblies and their components shall be designed and constructed in accordance with [REF:internal:nbc.divB.part5.sect6:long]" } ] } ] },
            
            { "id" : "nbc.divB.part5.sect9.subsect4",
             "type" : "subsection",
@@ -170917,7 +170842,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "<bold>[REF:internal:nbc.divB.part5.sect9.subsect3.art5:title]<\/bold>" } ],
+                       "value" : "" } ],
                      "colspan" : 2 } ] },
                   
                   { "id" : "nbc.divB.part5.sect10.subsect1.art1.table1.row190",
@@ -170928,13 +170853,13 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "[REF:internal:nbc.divB.part5.sect9.subsect3.art5.sent2:shortNum]" } ],
+                       "value" : "" } ],
                      "rowspan" : 2 },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "[ [REF:functional-statement:fs61] - [REF:sub-objective:nbc-obj-oh1.1] , [REF:sub-objective:nbc-obj-oh1.2] , [REF:sub-objective:nbc-obj-oh1.3] ]" } ] } ] },
+                       "value" : "" } ] } ] },
                   
                   { "id" : "nbc.divB.part5.sect10.subsect1.art1.table1.row191",
                    "type" : "body_row",
@@ -170944,7 +170869,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "[ [REF:functional-statement:fs61] - [REF:sub-objective:nbc-obj-os2.3] ]" } ] } ] },
+                       "value" : "" } ] } ] },
                   
                   { "id" : "nbc.divB.part5.sect10.subsect1.art1.table1.row192",
                    "type" : "body_row",
@@ -620863,7 +620788,7 @@
     "sequence" : 1,
     "effective_date" : "2024-08-27",
     "status" : "current",
-    "content" : "Requirements for Residential Buildings with a Single Exit(See [REF:internal:nbc.divB.part3.appendix.appnote3210:short:Note A-3.2.10.] ) (See also [REF:internal:nbc.divB.part3.appendix.appnote1:short:Note A-3] .)ApplicationExcept as provided in Sentences [REF:internal:nbc.divB.part3.sect2.subsect10.art1.sent2:short:(2)] to [REF:internal:nbc.divB.part3.sect2.subsect10.art1.sent4:shortNum:(4)] , this Subsection applies to [REF:term:bldng:buildings] of only [REF:term:rdntl-cc:residential occupancy] thatare not more than six [REF:term:tr:storeys] in [REF:term:bldng-hg:building height] ,have a height not more than 18 m measured between the floor of the [REF:term:frt-tr:first storey] and the uppermost floor level, excluding any floor level within a rooftop [REF:term:ncls:enclosure] that is not considered as a [REF:term:tr:storey] in calculating [REF:term:bldng-hg:building height] in accordance with [REF:internal:nbc.divB.part3.sect2.subsect1.art1.sent1:long] ,contain not more than four [REF:term:dwllng-n:dwelling units] on each floor,does not exceed an [REF:term:ccpnt-ld:occupant load] of 24 persons per floor, andhave a [REF:term:trvl-dst:travel distance] fromany part of the [REF:term:flr-r:floor area] to an [REF:term:xt:exit] not more than 25 m, andeach [REF:term:dwllng-n:dwelling unit] to an [REF:term:xt:exit] of not more than 6 m.This Subsection does not apply to [REF:term:flr-r:floor areas] permitted by [REF:internal:nbc.divB.part3.sect4.subsect2.art1:long] to be served by one [REF:term:xt:exit] .This Subsection does not apply to detached houses, semi-detached houses, houses with a [REF:term:bc-scnd-t:secondary suite] , duplexes, triplexes, townhouses or row houses.[REF:term:rdntl-cc:Residential]  [REF:term:bldng:buildings] with a single [REF:term:xt:exit] are not permitted forhotels, motels, dormitories or lodging houses,[REF:term:rdntl-cc:residential] clubs, colleges or schools,monasteries,seniors' residences, orcare facilities accepted for residential use pursuant to provincial legislation.(See [REF:internal:nbc.divB.part3.appendix.appnote321014:short:Note A-3.2.10.1.(4)] .)This Subsection, in accordance with the application of this Article and in conformance with the provisions of this Subsection and all other applicable provisions of this Code, may be used as an alternate to the requirements for a second [REF:term:xt:exit] in [REF:internal:nbc.divB.part3.sect4.subsect2:long] .Building ConstructionNotwithstanding the permissions in Sentences [REF:internal:nbc.divB.part3.sect2.subsect5.art12.sent2:number:3.2.5.12.(2)] to [REF:internal:nbc.divB.part3.sect2.subsect5.art12.sent4:number:(4)] , and as required by Sentence [REF:internal:nbc.divB.part3.sect2.subsect10.art2.sent2:short:(2)] , a [REF:term:bldng:building] to which this Subsection applies shall be [REF:term:prnklrd:sprinklered] throughout with an automatic sprinkler system designed, constructed, installed and tested in conformance with NFPA 13, “Standard for the Installation of Sprinkler Systems.” (See [REF:internal:nbc.divB.part3.appendix.appnote321021and2:short:Note A-3.2.10.2.(1) and (2)] .) (See Sentence [REF:internal:nbc.divB.part3.sect2.subsect4.art1.sent7:number:3.2.4.1.(7)] .)All balconies and decks shall be [REF:term:prnklrd:sprinklered] . (See [REF:internal:nbc.divB.part3.appendix.appnote321021and2:short:Note A-3.2.10.2.(1) and (2)] .)The [REF:term:xt:exit] facility shall be constructed either of [REF:term:ncmbtbl:noncombustible] construction or, notwithstanding the application of [REF:internal:nbc.divB.part3.sect1.subsect13.art7:long] , with finishes that do not exceed the maximum [REF:term:flm-prd-:flame-spread rating] and maximum smoke developed classification for [REF:term:xt:exit] stairways in [REF:internal:nbc.divB.part3.sect1.subsect13.art7.table1:long] , and shallbe separated from all other spaces in the [REF:term:bldng:building] by a [REF:term:fr-prtn:fire separation] having a [REF:term:fr-rtnc-:fire-resistance rating] not less than 2 h,be not less than 1 500 mm wide,discharge directly to the exterior of the [REF:term:bldng:building] without passing through a lobby,be designed to limit the probability of storage or the accumulation of material, andhave signs posted in conspicuous locations near each landing to indicate that storage is not permitted.(See [REF:internal:nbc.divB.part3.appendix.appnote321023:short:Note A-3.2.10.1.(3)] .)The discharge from the [REF:term:xt:exit] stair described in Clause [REF:internal:nbc.divB.part3.sect2.subsect10.art2.sent3.clause3:medium:(3)(c)] shall be located not less than 3 m and not more than 15 m from the closest portion of the access route required for fire department use, measured horizontally from the face of the [REF:term:bldng:building] . (See [REF:internal:nbc.divB.part3.appendix.appnote321024:short:Note A-3.2.10.2.(4)] .)Limits to Smoke MovementExcept as permitted by [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent3:short] and notwithstanding the scope of [REF:internal:nbc.divB.part3.sect2.subsect6:long] , a [REF:term:bldng:building] to which this Subsection applies that is greater than four [REF:term:tr:storeys] in [REF:term:bldng-hg:building height] shall be designed in accordance with [REF:internal:nbc.divB.part3.sect2.subsect6.art2:long] .Fans required to limit smoke movement by [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent1:short] shall be provided with an emergency power supply capable of operating under full load for not less than 2 h provided by an emergency generator. (See also [REF:internal:nbc.divB.part3.sect2.subsect7.art9:long] .)Pressurization of the stair shaft described in [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent1:short] is not required if each doorway from the [REF:term:pblc-crr:public corridor] serving the [REF:term:xt:exit] facility is protected with a vestibule on the [REF:term:pblc-crr:public corridor] side of the doorwayconsisting of a [REF:term:clr:closure] in the [REF:term:pblc-crr:public corridor]equipped with electromagnetic hold-open devices that release upon activation of the fire alarm system, andthat has a [REF:term:fr-prtct:fire-protection rating] not less than a 45 min, andthat forms a space that is separated from the remainder of the [REF:term:bldng:building] by a [REF:term:fr-prtn:fire separation] with a [REF:term:fr-rtnc-:fire-resistance rating] not less than 45 minthat contains no [REF:term:t:suite] entry doors, andwith the distance from doorway to the [REF:term:xt:exit] facility and the [REF:term:clr:closure] not less than 1 800 mm long and a width of the path between doorways not less than 1 500 mm.Elevator hoistways shall not be designed as a means of venting.The systems for control of smoke movement required by [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent1:short] shall be tested to ensure satisfactory operation. (See [REF:internal:nbc.divB.part3.sect2.subsect6.art9.sent1:long] and [REF:internal:nbc.divB.part3.appendix.appnote110:short:Note A-3.2.6.9.(1)] .)Doors in Public Corridors and Suite Entry DoorsAll doors along [REF:term:pblc-crr:public corridors] and all [REF:term:t:suite] entry doors shall be equipped with electromagnetic hold-open devices designed to release upon activation of the fire alarm system in accordance with [REF:internal:nbc.divB.part3.sect1.subsect8.art14:long] .Hold-open devices on [REF:term:t:suite] entry doors shall not require a force applied to the door or release device of more than 22 N to allow the occupant to manually release the door from the hold-open position to allow it to close.[REF:term:t:Suite] entry doors shall have a [REF:term:fr-prtct:fire-protection rating] of not less than 45 min.(See [REF:internal:nbc.divB.part3.appendix.appnote321043:short:Note A-3.2.10.4.(3)] .)",
+    "content" : "Requirements for Residential Buildings with a Single Exit(See [REF:internal:nbc.divB.part3.appendix.appnote3210:short:Note A-3.2.10.] ) (See also [REF:internal:nbc.divB.part3.appendix.appnote1:short:Note A-3] .)ApplicationExcept as provided in Sentences [REF:internal:nbc.divB.part3.sect2.subsect10.art1.sent2:short:(2)] to [REF:internal:nbc.divB.part3.sect2.subsect10.art1.sent4:shortNum:(4)] , this Subsection applies to [REF:term:bldng:buildings] of only [REF:term:rdntl-cc:residential occupancy] thatare not more than six [REF:term:tr:storeys] in [REF:term:bldng-hg:building height] ,have a height not more than 18 m measured between the floor of the [REF:term:frt-tr:first storey] and the uppermost floor level, excluding any floor level within a rooftop [REF:term:ncls:enclosure] that is not considered as a [REF:term:tr:storey] in calculating [REF:term:bldng-hg:building height] in accordance with [REF:internal:nbc.divB.part3.sect2.subsect1.art1.sent1:long] ,contain not more than four [REF:term:dwllng-n:dwelling units] on each floor,does not exceed an [REF:term:ccpnt-ld:occupant load] of 24 persons per floor, andhave a [REF:term:trvl-dst:travel distance] fromany part of the [REF:term:flr-r:floor area] to an [REF:term:xt:exit] not more than 25 m, andeach [REF:term:dwllng-n:dwelling unit] to an [REF:term:xt:exit] of not more than 6 m.This Subsection does not apply to [REF:term:flr-r:floor areas] permitted by [REF:internal:nbc.divB.part3.sect4.subsect2.art1:long] to be served by one [REF:term:xt:exit] .This Subsection does not apply to detached houses, semi-detached houses, houses with a [REF:term:bc-scnd-t:secondary suite] , duplexes, triplexes, townhouses or row houses.[REF:term:rdntl-cc:Residential]  [REF:term:bldng:buildings] with a single [REF:term:xt:exit] are not permitted forhotels, motels, dormitories or lodging houses,[REF:term:rdntl-cc:residential] clubs, colleges or schools,monasteries,seniors’ residences, orcare facilities accepted for residential use pursuant to provincial legislation.(See [REF:internal:nbc.divB.part3.appendix.appnote321014:short:Note A-3.2.10.1.(4)] .)This Subsection, in accordance with the application of this Article and in conformance with the provisions of this Subsection and all other applicable provisions of this Code, may be used as an alternate to the requirements for a second [REF:term:xt:exit] in [REF:internal:nbc.divB.part3.sect4.subsect2:long] .Building ConstructionNotwithstanding the permissions in Sentences [REF:internal:nbc.divB.part3.sect2.subsect5.art12.sent2:number:3.2.5.12.(2)] to [REF:internal:nbc.divB.part3.sect2.subsect5.art12.sent4:number:(4)] , and as required by Sentence [REF:internal:nbc.divB.part3.sect2.subsect10.art2.sent2:short:(2)] , a [REF:term:bldng:building] to which this Subsection applies shall be [REF:term:prnklrd:sprinklered] throughout with an automatic sprinkler system designed, constructed, installed and tested in conformance with NFPA 13, “Standard for the Installation of Sprinkler Systems.” (See [REF:internal:nbc.divB.part3.appendix.appnote321021and2:short:Note A-3.2.10.2.(1) and (2)] .) (See Sentence [REF:internal:nbc.divB.part3.sect2.subsect4.art1.sent7:number:3.2.4.1.(7)] .)All balconies and decks shall be [REF:term:prnklrd:sprinklered] . (See [REF:internal:nbc.divB.part3.appendix.appnote321021and2:short:Note A-3.2.10.2.(1) and (2)] .)The [REF:term:xt:exit] facility shall be constructed either of [REF:term:ncmbtbl:noncombustible] construction or, notwithstanding the application of [REF:internal:nbc.divB.part3.sect1.subsect13.art7:long] , with finishes that do not exceed the maximum [REF:term:flm-prd-:flame-spread rating] and maximum smoke developed classification for [REF:term:xt:exit] stairways in [REF:internal:nbc.divB.part3.sect1.subsect13.art7.table1:long] , and shallbe separated from all other spaces in the [REF:term:bldng:building] by a [REF:term:fr-prtn:fire separation] having a [REF:term:fr-rtnc-:fire-resistance rating] not less than 2 h,be not less than 1 500 mm wide,discharge directly to the exterior of the [REF:term:bldng:building] without passing through a lobby,be designed to limit the probability of storage or the accumulation of material, andhave signs posted in conspicuous locations near each landing to indicate that storage is not permitted.(See [REF:internal:nbc.divB.part3.appendix.appnote321023:short:Note A-3.2.10.1.(3)] .)The discharge from the [REF:term:xt:exit] stair described in Clause [REF:internal:nbc.divB.part3.sect2.subsect10.art2.sent3.clause3:medium:(3)(c)] shall be located not less than 3 m and not more than 15 m from the closest portion of the access route required for fire department use, measured horizontally from the face of the [REF:term:bldng:building] . (See [REF:internal:nbc.divB.part3.appendix.appnote321024:short:Note A-3.2.10.2.(4)] .)Limits to Smoke MovementExcept as permitted by [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent3:short] and notwithstanding the scope of [REF:internal:nbc.divB.part3.sect2.subsect6:long] , a [REF:term:bldng:building] to which this Subsection applies that is greater than four [REF:term:tr:storeys] in [REF:term:bldng-hg:building height] shall be designed in accordance with [REF:internal:nbc.divB.part3.sect2.subsect6.art2:long] .Fans required to limit smoke movement by [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent1:short] shall be provided with an emergency power supply capable of operating under full load for not less than 2 h provided by an emergency generator. (See also [REF:internal:nbc.divB.part3.sect2.subsect7.art9:long] .)Pressurization of the stair shaft described in [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent1:short] is not required if each doorway from the [REF:term:pblc-crr:public corridor] serving the [REF:term:xt:exit] facility is protected with a vestibule on the [REF:term:pblc-crr:public corridor] side of the doorwayconsisting of a [REF:term:clr:closure] in the [REF:term:pblc-crr:public corridor]equipped with electromagnetic hold-open devices that release upon activation of the fire alarm system, andthat has a [REF:term:fr-prtct:fire-protection rating] not less than a 45 min, andthat forms a space that is separated from the remainder of the [REF:term:bldng:building] by a [REF:term:fr-prtn:fire separation] with a [REF:term:fr-rtnc-:fire-resistance rating] not less than 45 minthat contains no [REF:term:t:suite] entry doors, andwith the distance from doorway to the [REF:term:xt:exit] facility and the [REF:term:clr:closure] not less than 1 800 mm long and a width of the path between doorways not less than 1 500 mm.Elevator hoistways shall not be designed as a means of venting.The systems for control of smoke movement required by [REF:internal:nbc.divB.part3.sect2.subsect10.art3.sent1:short] shall be tested to ensure satisfactory operation. (See [REF:internal:nbc.divB.part3.sect2.subsect6.art9.sent1:long] and [REF:internal:nbc.divB.part3.appendix.appnote110:short:Note A-3.2.6.9.(1)] .)Doors in Public Corridors and Suite Entry DoorsAll doors along [REF:term:pblc-crr:public corridors] and all [REF:term:t:suite] entry doors shall be equipped with electromagnetic hold-open devices designed to release upon activation of the fire alarm system in accordance with [REF:internal:nbc.divB.part3.sect1.subsect8.art14:long] .Hold-open devices on [REF:term:t:suite] entry doors shall not require a force applied to the door or release device of more than 22 N to allow the occupant to manually release the door from the hold-open position to allow it to close.[REF:term:t:Suite] entry doors shall have a [REF:term:fr-prtct:fire-protection rating] of not less than 45 min.(See [REF:internal:nbc.divB.part3.appendix.appnote321043:short:Note A-3.2.10.4.(3)] .)",
     "change_summary" : "Added new Subsection 3.2.10. - Requirements for Residential Buildings with a Single Exit",
     "note" : "Ministerial Order BA 2024 03" },
    
@@ -629261,7 +629186,7 @@
    "total_parts" : 15,
    "total_sections" : 100,
    "total_articles" : 2021,
-   "total_sentences" : 5170,
+   "total_sentences" : 5167,
    "total_tables" : 350,
    "total_figures" : 325,
    "total_spectables" : 2,

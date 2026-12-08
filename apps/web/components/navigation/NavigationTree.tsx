@@ -3,8 +3,10 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useNavigationStore, NavigationNode } from '@/stores/navigation-store';
+import { useAmendmentDateStore } from '@/stores/amendment-date-store';
 import { TESTID_NAV_TREE, TESTID_NAV_NODE } from '@repo/constants/src/testids';
 import { formatNavigationNodeTitle } from '../../lib/title-formatting';
+import { navigationNodesInForce } from '../../lib/revision-resolver';
 import './NavigationTree.css';
 
 interface NavigationTreeProps {
@@ -54,8 +56,10 @@ export function NavigationTree({ className = '', onNodeClick }: NavigationTreePr
   const treeRef = useRef<HTMLDivElement>(null);
   const activeNodeRef = useRef<HTMLButtonElement>(null);
 
+  const selectedDate = useAmendmentDateStore((state) => state.selectedDate);
+
   // Use filtered tree when search is active, otherwise use full tree
-  const displayTree = searchQuery ? filteredTree : navigationTree;
+  const displayTree = navigationNodesInForce(searchQuery ? filteredTree : navigationTree, selectedDate);
 
   const buildTargetUrl = useCallback(
     (path: string): string => {

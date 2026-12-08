@@ -22,6 +22,7 @@ export interface NavigationNode {
   see_also?: string;
   /** Part nodes only: dated versions of see_also when a revision changes it. */
   see_also_revisions?: Array<{ effective_date: string; content: string }>;
+  effective_from?: string;
   children?: NavigationNode[];
 }
 
@@ -181,6 +182,7 @@ export const useNavigationStore = create<NavigationStore>()(
                   path,
                   ...(typeof node.see_also === 'string' && node.see_also.trim() ? { see_also: node.see_also } : {}),
                   ...(Array.isArray(node.see_also_revisions) && node.see_also_revisions.length ? { see_also_revisions: node.see_also_revisions } : {}),
+                  ...(typeof node.effective_from === 'string' && node.effective_from ? { effective_from: node.effective_from } : {}),
                   children: node.children ? addPathToNodes(node.children, path) : undefined,
                 };
               });
