@@ -48,8 +48,6 @@ export const PartRenderer: React.FC<PartRendererProps> = ({
         partId={part.id}
       />
 
-      <p className="partRendererDescription">Select a section to start reading.</p>
-
       <div className="partSectionsGrid">
         {sectionNodes.map((section) => (
           <Link

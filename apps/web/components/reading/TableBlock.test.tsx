@@ -1,7 +1,8 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { TableBlock } from './TableBlock';
-import type { Table } from '@bc-building-code/bcbc-parser';
+import { ArticleBlock } from './ArticleBlock';
+import type { Article, Table } from '@bc-building-code/bcbc-parser';
 
 const mockElementWidth = (width: number) => {
   const clientWidthDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
@@ -1291,5 +1292,30 @@ describe('TableBlock', () => {
 
     // Letter-suffix format: dot before letter, no trailing dot
     expect(screen.getByText('Table 3.3.1.5.-A')).toBeInTheDocument();
+  });
+
+  it('names the three tables of Article 9.20.3.2. -A, -B and -C, as in the PDF', () => {
+    const prefix = 'nbc.divBV2.part9.sect20.subsect3.art2';
+    const makeTable = (index: number, sentence: number) => ({
+      id: `${prefix}.table${index}`,
+      type: 'table',
+      title: `Table ${index}`,
+      forming_part: [{ type: 'internal', target: `${prefix}.sent${sentence}`, display_type: 'long' }],
+      headers: [['Col']],
+      rows: [{ cells: [{ content: `Data ${index}` }] }],
+    });
+    const article = {
+      id: prefix,
+      type: 'article',
+      number: '9.20.3.2',
+      title: 'Mortar and Grout Mixes',
+      content: [makeTable(1, 1), makeTable(2, 3), makeTable(3, 4)],
+    };
+
+    render(<ArticleBlock article={article as unknown as Article} interactive={false} />);
+
+    expect(screen.getByText('Table 9.20.3.2.-A')).toBeInTheDocument();
+    expect(screen.getByText('Table 9.20.3.2.-B')).toBeInTheDocument();
+    expect(screen.getByText('Table 9.20.3.2.-C')).toBeInTheDocument();
   });
 });

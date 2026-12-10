@@ -2,12 +2,6 @@
   width: 100%;
 }
 
-.partRendererDescription {
-  margin: 0 0 1rem 0;
-  color: var(--typography-color-secondary, #4b5563);
-  font: var(--typography-regular-body);
-}
-
 .partSectionsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

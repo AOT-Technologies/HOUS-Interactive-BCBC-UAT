@@ -258,10 +258,10 @@ describe('PartRenderer', () => {
         ).toBeInTheDocument();
     });
 
-    it('renders description text', () => {
+    it('does not render text that is not in the Code', () => {
         render(<PartRenderer part={basePart} />);
 
-        expect(screen.getByText('Select a section to start reading.')).toBeInTheDocument();
+        expect(screen.queryByText('Select a section to start reading.')).not.toBeInTheDocument();
     });
 
     it('handles part with no children gracefully', () => {

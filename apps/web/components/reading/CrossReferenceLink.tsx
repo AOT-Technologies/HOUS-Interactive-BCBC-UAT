@@ -81,7 +81,7 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
   };
 
   const resolvedDisplayText =
-    format === 'title'
+    format === 'title' && !preserveDisplayText
       ? ensureTrailingPeriodInNumberTitle(
           findNodeById(navigationTree, referenceId)?.title || displayText
         )

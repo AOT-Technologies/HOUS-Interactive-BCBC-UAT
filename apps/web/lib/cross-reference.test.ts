@@ -61,6 +61,53 @@ describe('shouldSuppressReferenceInContext', () => {
     ).toBe(true);
   });
 
+  it('links the tables QA asked for even when they are in the same article', () => {
+    const tables = [
+      ['nbc.divB.part3.sect10.subsect1.art1', 'nbc.divB.part3.sect10.subsect1.art1.table1'],
+      ['nbc.divBV2.part9.sect20.subsect2.art7', 'nbc.divBV2.part9.sect20.subsect2.art7.table1'],
+      ['nbc.divBV2.part9.sect20.subsect3.art2', 'nbc.divBV2.part9.sect20.subsect3.art2.table1'],
+      ['nbc.divBV2.part9.sect20.subsect3.art2', 'nbc.divBV2.part9.sect20.subsect3.art2.table2'],
+      ['nbc.divBV2.part9.sect20.subsect3.art2', 'nbc.divBV2.part9.sect20.subsect3.art2.table3'],
+      ['nbc.divBV2.part9.sect20.subsect5.art2', 'nbc.divBV2.part9.sect20.subsect5.art2.table1'],
+      ['nbc.divBV2.part9.sect20.subsect9.art5', 'nbc.divBV2.part9.sect20.subsect9.art5.table1'],
+      ['nbc.divBV2.part9.sect20.subsect13.art1', 'nbc.divBV2.part9.sect20.subsect13.art1.table1'],
+      ['nbc.divBV2.part9.sect20.subsect16.art1', 'nbc.divBV2.part9.sect20.subsect16.art1.table1'],
+      ['nbc.divBV2.part9.sect20.subsect17.art5', 'nbc.divBV2.part9.sect20.subsect17.art5.table1'],
+    ];
+
+    for (const [article, table] of tables) {
+      expect(
+        shouldSuppressReferenceInContext(table, { kind: 'article', referenceId: article })
+      ).toBe(false);
+    }
+    expect(
+      shouldSuppressReferenceInContext('nbc.divBV2.part9.sect20.subsect3.art2.sent1', {
+        kind: 'article',
+        referenceId: 'nbc.divBV2.part9.sect20.subsect3.art2',
+      })
+    ).toBe(true);
+    expect(
+      shouldSuppressReferenceInContext('nbc.divBV2.part9.sect20.subsect14.art1.table1', {
+        kind: 'article',
+        referenceId: 'nbc.divBV2.part9.sect20.subsect14.art1',
+      })
+    ).toBe(true);
+  });
+
+  it('links Clause 1.2.1.1.(1)(b) in Sentence 1.2.1.1.(2), as asked by QA', () => {
+    const context = {
+      kind: 'article' as const,
+      referenceId: 'nbc.divA.part1.sect2.subsect1.art1',
+    };
+
+    expect(
+      shouldSuppressReferenceInContext('nbc.divA.part1.sect2.subsect1.art1.sent1.clause2', context)
+    ).toBe(false);
+    expect(
+      shouldSuppressReferenceInContext('nbc.divA.part1.sect2.subsect1.art1.sent1.clause1', context)
+    ).toBe(true);
+  });
+
   it('keeps different-article references interactive', () => {
     const context = {
       kind: 'article' as const,
