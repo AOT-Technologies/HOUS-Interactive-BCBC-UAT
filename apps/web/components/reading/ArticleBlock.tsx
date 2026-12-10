@@ -27,7 +27,11 @@ function extractArticleRef(id: string): string | null {
   return null;
 }
 
-function computeTableNumbers(articleContent: unknown[]): Map<string, string> {
+const LETTERED_TABLE_ARTICLE_IDS = new Set([
+  'nbc.divBV2.part9.sect20.subsect3.art2',
+]);
+
+function computeTableNumbers(articleContent: unknown[], articleId?: string): Map<string, string> {
   const map = new Map<string, string>();
   const tables = articleContent.filter(
     (item) => (item as { type?: string }).type === 'table'
@@ -55,7 +59,8 @@ function computeTableNumbers(articleContent: unknown[]): Map<string, string> {
   const allHaveOneSentence = infos.every((t) => t.sentences.length === 1);
   const allSentencesUnique =
     new Set(infos.flatMap((t) => t.sentences)).size === infos.length;
-  const useSentenceSuffix = allHaveOneSentence && allSentencesUnique;
+  const useSentenceSuffix =
+    allHaveOneSentence && allSentencesUnique && !LETTERED_TABLE_ARTICLE_IDS.has(articleId ?? '');
 
   infos.forEach((info, idx) => {
     if (!info.articleRef) return;
@@ -93,7 +98,7 @@ export const ArticleBlock: React.FC<ArticleBlockProps> = ({
     kind: 'article',
     referenceId: article.id,
   };
-  const tableNumbers = computeTableNumbers(article.content || []);
+  const tableNumbers = computeTableNumbers(article.content || [], article.id);
 
   return (
     <div className="articleBlock">
