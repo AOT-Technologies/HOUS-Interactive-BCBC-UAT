@@ -101,7 +101,7 @@ export const ArticleBlock: React.FC<ArticleBlockProps> = ({
   const tableNumbers = computeTableNumbers(article.content || [], article.id);
 
   return (
-    <div className="articleBlock">
+    <div className="articleBlock" data-article-id={article.id}>
       <h4 className="articleHeading">
         {formatNumberedTitle(fullArticleNumber, article.title)}
       </h4>

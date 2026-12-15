@@ -38,6 +38,18 @@ describe('cross-reference spectables support', () => {
       '/data/2024/content/nbc-divbv2/part-9/spectables-1.json'
     );
   });
+
+  it('parses application notes whose ids use the dotted BC form', () => {
+    const parsed = parseReferenceId('nbc.divB.part3.appendix.appnote.a3.4.5.1.3');
+
+    expect(parsed?.kind).toBe('part_appendix');
+    expect(parsed?.part).toBe('3');
+    expect(parsed?.appnote).toBe('.a3.4.5.1.3');
+    expect(parseReferenceId('nbc.divB.part3.appendix.appnote157')?.appnote).toBe('157');
+    expect(
+      parseReferenceId('nbc.divBV2.part9.appendix.appnote223.div2.example1.figure1')?.appnote
+    ).toBe('223');
+  });
 });
 
 describe('shouldSuppressReferenceInContext', () => {
@@ -73,6 +85,9 @@ describe('shouldSuppressReferenceInContext', () => {
       ['nbc.divBV2.part9.sect20.subsect13.art1', 'nbc.divBV2.part9.sect20.subsect13.art1.table1'],
       ['nbc.divBV2.part9.sect20.subsect16.art1', 'nbc.divBV2.part9.sect20.subsect16.art1.table1'],
       ['nbc.divBV2.part9.sect20.subsect17.art5', 'nbc.divBV2.part9.sect20.subsect17.art5.table1'],
+      ['nbc.divBV2.part9.sect21.subsect2.art5', 'nbc.divBV2.part9.sect21.subsect2.art5.table1'],
+      ['nbc.divBV2.part9.sect21.subsect2.art5', 'nbc.divBV2.part9.sect21.subsect2.art5.table2'],
+      ['nbc.divB.part5.sect9.subsect1.art1', 'nbc.divB.part5.sect9.subsect1.art1.table1'],
     ];
 
     for (const [article, table] of tables) {

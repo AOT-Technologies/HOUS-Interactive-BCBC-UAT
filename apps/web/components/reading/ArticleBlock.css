@@ -20,6 +20,10 @@
   margin: 0 0 12px 0;
 }
 
+.articleBlock[data-article-id="nbc.divBV2.part9.sect10.subsect9.art19"] > .articleHeading {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
 .articleSeeAlso {
   margin: -4px 0 12px 0;
   font-family: var(--typography-font-families-bc-sans, 'BC Sans', sans-serif);
