@@ -1457,7 +1457,7 @@ const renderBodyRowsWithColTracking = (
     }
 
     return (
-      <tr key={row.id || rowIndex}>
+      <tr key={row.id || rowIndex} data-row-id={row.id}>
         {row.cells.map((cell, cellIndex) => {
           const CellTag = cell.isHeader ? 'th' : 'td';
           const isFirstCol = cellStartCols[cellIndex] === 0;
