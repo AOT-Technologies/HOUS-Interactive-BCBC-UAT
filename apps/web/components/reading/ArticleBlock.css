@@ -20,7 +20,8 @@
   margin: 0 0 12px 0;
 }
 
-.articleBlock[data-article-id="nbc.divBV2.part9.sect10.subsect9.art19"] > .articleHeading {
+.articleBlock[data-article-id="nbc.divBV2.part9.sect10.subsect9.art19"] > .articleHeading,
+.articleHeading.articleHeading--regular {
   font-weight: var(--typography-font-weights-regular, 400);
 }
 
@@ -34,4 +35,14 @@
 .articleContent {
   margin-left: 0;
   min-width: 0;
+}
+
+.articleBlock[data-article-id="nbc.divB.part4.sect1.subsect8.art12"] sub:not([class]),
+.articleBlock[data-article-id="nbc.divB.part4.sect1.subsect8.art13"] sub:not([class]),
+.articleBlock[data-article-id="nbc.divB.part4.sect1.subsect8.art14"] sub:not([class]),
+.articleBlock[data-article-id="nbc.divB.part4.sect1.subsect8.art15"] sub:not([class]),
+.articleBlock[data-article-id="nbc.divB.part4.sect1.subsect8.art16"] sub:not([class]),
+.articleBlock[data-article-id="nbc.divB.part4.sect1.subsect8.art18"] sub:not([class]) {
+  font-size: 0.65em;
+  bottom: 0;
 }
