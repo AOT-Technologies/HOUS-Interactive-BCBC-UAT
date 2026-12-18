@@ -53,6 +53,7 @@ interface Marker {
   functionalStatementId?: string;
   objectiveId?: string;
   compoundParts?: Array<{ type: 'functionalStatement' | 'objective'; id: string }>;
+  compoundEnDash?: boolean;
   standardsRefType?: 'standard' | 'external';
   standardsRefId?: string;
   standardsTrailingWhitespace?: number;
@@ -174,7 +175,7 @@ function formatStandardReferenceText(
 function skipWhitespaceBeforePunctuation(text: string, index: number): number {
   if (index >= text.length) return index;
   const remaining = text.slice(index);
-  const match = remaining.match(/^(\s+)([,:.;)\]])/);
+  const match = remaining.match(/^(\s+)([,:;)\]]|\.(?!\.\.))/);
   if (!match) return index;
   return index + match[1].length;
 }
@@ -1372,6 +1373,7 @@ export function parseTextWithMarkers(
           start: matchStart,
           end: matchEnd,
           compoundParts,
+          compoundEnDash: content.includes('–'),
         });
       }
     }
@@ -1402,7 +1404,9 @@ export function parseTextWithMarkers(
           )
           : marker.type === 'tableNote'
             ? sanitizedText.substring(lastIndex, marker.start).replace(/[ \t]+$/, '')
-            : sanitizedText.substring(lastIndex, marker.start);
+            : marker.type === 'glossary'
+              ? sanitizedText.substring(lastIndex, marker.start).replace(/\[[ \t]+$/, '[')
+              : sanitizedText.substring(lastIndex, marker.start);
 
       const listSeparator =
         marker.type === 'crossref' && previousMarker?.type === 'crossref'
@@ -1791,7 +1795,9 @@ export function parseTextWithMarkers(
             const nextPart = parts[i + 1];
             const space = (suffix: string) =>
               React.createElement('span', { key: `sp-${marker.start}-${i}-${suffix}`, className: 'compound-ref__space' }, ' ');
-            if (nextPart.type === part.type) {
+            if (marker.compoundEnDash) {
+              displayParts.push(nextPart.type === part.type ? ', ' : ' – ');
+            } else if (nextPart.type === part.type) {
               displayParts.push(',', space('a'));
             } else {
               displayParts.push(space('b'), '-', space('a'));

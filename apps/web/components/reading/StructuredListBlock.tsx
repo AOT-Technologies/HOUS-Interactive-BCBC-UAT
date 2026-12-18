@@ -23,6 +23,7 @@ const TEXT_LABELS: Array<[string, string]> = [
   ['Determine for each storey the span', '(a)'],
   ['sum_{1} = 6 + 6 = 12 m', '(a)'],
   ['For a 3.5 kPa specified snow load', '(a)'],
+  ['single [REF:term:dwllng-n:dwelling units] ,', '(a)'],
   ['site-specific spectra,', '(a)'],
   // "A.", "B.": Note A-9.36.2.4.(1); "a)", "b)": Article D-2.6.6.; "(i)", "(ii)": Note A-9.36.2.4.(1) example.
   ['calculate the effective thermal resistance', 'A.'],

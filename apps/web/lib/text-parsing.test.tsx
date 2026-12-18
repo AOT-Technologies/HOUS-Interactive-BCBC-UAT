@@ -763,6 +763,42 @@ describe('parseTextWithMarkers - objective-based code references', () => {
     expect(objectiveRefs[0].props.objectiveId).toBe('nbc-obj-op2.3');
   });
 
+  it('keeps an en dash and spaces in a compound reference written with an en dash', () => {
+    const input = '[ [REF:functional-statement:fs04] – [REF:sub-objective:nbc-obj-os1.2] , [REF:sub-objective:nbc-obj-os1.3] ]';
+    const text = getTextContent(parseTextWithMarkers(input, [], true));
+
+    expect(text).toContain(' – ');
+    expect(text).toContain(', ');
+    expect(text).not.toContain('-');
+  });
+
+  it('keeps a hyphen in a compound reference written with a hyphen', () => {
+    const input = '[ [REF:functional-statement:fs03] - [REF:sub-objective:nbc-obj-os1.2] ]';
+    const text = getTextContent(parseTextWithMarkers(input, [], true));
+
+    expect(text).toContain('-');
+    expect(text).not.toContain('–');
+  });
+
+  it('keeps the space between a reference and a following ellipsis', () => {
+    const input = 'Code text: “... [REF:internal:nbc.divB.part3.sect2.subsect2.art50.sent2.clause1:short:(a)] ... floor assemblies';
+    const nodes = parseTextWithMarkers(input, [], true);
+    const linkIndex = nodes.findIndex(
+      (node) => React.isValidElement(node) && node.type === CrossReferenceLink
+    );
+
+    expect(linkIndex).toBeGreaterThan(-1);
+    expect(nodes[linkIndex + 1]).toBe(' ... floor assemblies');
+  });
+
+  it('removes the space after an opening bracket before a glossary term', () => {
+    const input = 'Code text: “... [ [REF:term:ncmbtbl:noncombustible] ] floor assemblies';
+    const nodes = parseTextWithMarkers(input, [], true);
+
+    expect(getElementsByType(nodes, GlossaryTerm)).toHaveLength(1);
+    expect(getTextContent(nodes)).not.toContain('[ ');
+  });
+
   it('renders glossary label from marker payload in new format', () => {
     const input = 'in [REF:term:bldng-r:building area] that do not create a hazard';
     const nodes = parseTextWithMarkers(input, [], true);

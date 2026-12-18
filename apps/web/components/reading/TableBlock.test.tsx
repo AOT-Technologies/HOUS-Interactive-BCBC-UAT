@@ -689,6 +689,35 @@ describe('TableBlock', () => {
     expect(screen.getByText(expected)).toBeInTheDocument();
   });
 
+  it('writes the forming part caption of Table 4.1.8.18. with the PDF range of Sentences', () => {
+    const prefix = 'nbc.divB.part4.sect1.subsect8';
+    const table = {
+      id: `${prefix}.art18.table1`,
+      type: 'table',
+      number: '4.1.8.18.',
+      title: 'Title',
+      headers: [['Header']],
+      rows: [{ cells: [{ content: 'Data' }] }],
+      formingPart: [
+        'art18.sent1',
+        'art18.sent3',
+        'art18.sent6',
+        'art18.sent7',
+        'art18.sent16',
+        'art23.sent2.clause3',
+        'art23.sent3.clause3',
+      ].map((target) => ({ type: 'internal', target: `${prefix}.${target}`, display_type: 'long' })),
+    } as unknown as Table;
+
+    render(<TableBlock table={table} />);
+
+    expect(
+      screen.getByText(
+        'Forming Part of Sentences 4.1.8.18.(1) to (3), (6), (7) and (16), and Clauses 4.1.8.23.(2)(c) and (3)(c)'
+      )
+    ).toBeInTheDocument();
+  });
+
   it.each([
     ['nbc.divB.part10.sect2.subsect3.art3.table4', 'Forming part of Sentences 10.2.3.3.(1) and (2)'],
     ['nbc.divB.part3.sect1.subsect2.art1.table1', 'Forming Part of Sentences 10.2.3.3.(1) and (2)'],
@@ -1294,6 +1323,32 @@ describe('TableBlock', () => {
     expect(screen.getByText('Table 3.3.1.5.-A')).toBeInTheDocument();
   });
 
+  it('names the two tables of Article 9.26.2.1. -A and -B, also in the notes heading, as in the PDF', () => {
+    const prefix = 'nbc.divBV2.part9.sect26.subsect2.art1';
+    const makeTable = (index: number) => ({
+      id: `${prefix}.table${index}`,
+      type: 'table',
+      title: `Table ${index}`,
+      forming_part: [{ type: 'internal', target: `${prefix}.sent${index}`, display_type: 'long' }],
+      headers: [['Col']],
+      rows: [{ cells: [{ content: `Data ${index}` }] }],
+      ...(index === 2 ? { table_notes: [{ id: `${prefix}.table2.note1`, content: 'Note text' }] } : {}),
+    });
+    const article = {
+      id: prefix,
+      type: 'article',
+      number: '9.26.2.1',
+      title: 'Materials',
+      content: [makeTable(1), makeTable(2)],
+    };
+
+    render(<ArticleBlock article={article as unknown as Article} interactive={false} />);
+
+    expect(screen.getByText('Table 9.26.2.1.-A')).toBeInTheDocument();
+    expect(screen.getByText('Table 9.26.2.1.-B')).toBeInTheDocument();
+    expect(screen.getByText(/Notes to Table 9\.26\.2\.1\.-B:/)).toBeInTheDocument();
+  });
+
   it('names the three tables of Article 9.20.3.2. -A, -B and -C, as in the PDF', () => {
     const prefix = 'nbc.divBV2.part9.sect20.subsect3.art2';
     const makeTable = (index: number, sentence: number) => ({
@@ -1317,5 +1372,33 @@ describe('TableBlock', () => {
     expect(screen.getByText('Table 9.20.3.2.-A')).toBeInTheDocument();
     expect(screen.getByText('Table 9.20.3.2.-B')).toBeInTheDocument();
     expect(screen.getByText('Table 9.20.3.2.-C')).toBeInTheDocument();
+  });
+
+  it('shows the Article 9.10.16.3. heading in regular weight before Revision 6 and bold from Revision 6, as in the PDF', () => {
+    const article = {
+      id: 'nbc.divBV2.part9.sect10.subsect16.art3',
+      type: 'article',
+      number: '3',
+      title: 'Fire Block Materials',
+      content: [],
+    };
+    const headingAt = (effectiveDate?: string) => {
+      const { container, unmount } = render(
+        <ArticleBlock
+          article={article as unknown as Article}
+          subsectionNumberPrefix="9.10.16"
+          effectiveDate={effectiveDate}
+          interactive={false}
+        />
+      );
+      const regular = container.querySelector('.articleHeading')?.classList.contains('articleHeading--regular');
+      unmount();
+      return regular;
+    };
+
+    expect(headingAt('2024-03-08')).toBe(true);
+    expect(headingAt('2025-03-10')).toBe(true);
+    expect(headingAt('2025-06-16')).toBe(false);
+    expect(headingAt(undefined)).toBe(false);
   });
 });

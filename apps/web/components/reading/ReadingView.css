@@ -223,6 +223,15 @@
   margin-top: 0;
 }
 
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div16"] > p + p {
+  margin-top: 0.75rem;
+}
+
+.reading-view__appendix-note[id="nbc.divB.part6.appendix.appnote22"] .structuredList--bulleted {
+  list-style-type: none;
+  padding-left: 0;
+}
+
 .reading-view__appendix-division > .reading-view__appendix-note {
   margin-top: 1rem;
 }

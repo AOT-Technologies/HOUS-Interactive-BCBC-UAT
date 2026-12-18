@@ -756,6 +756,11 @@ const LOWERCASE_FORMING_PART_TABLE_IDS = new Set<string>([
   'nbc.divBV2.part9.sect37.subsect1.art3.table1',
 ]);
 
+const FORMING_PART_RANGE_END_TARGETS = new Set<string>([
+  'nbc.divB.part4.sect1.subsect8.art18.sent3',
+  'nbc.divBV2.part9.sect36.subsect2.art8.sent9',
+]);
+
 const NO_FORMING_PART_TABLE_IDS = new Set<string>([
   'nbc.divBV2.part9.appendix.appnote134b.table1',
   'nbc.divBV2.part9.appendix.appnote134c.table1',
@@ -772,7 +777,16 @@ const formatFormingPartText = (formingPart: FormingPartReference[] | undefined):
   for (const entry of formingPart) {
     if (entry?.type === 'internal' && typeof entry.target === 'string') {
       const item = toFormingPartItem(entry.target);
-      if (item) {
+      const previousItem = pdfStyleItems[pdfStyleItems.length - 1];
+      if (
+        item &&
+        previousItem &&
+        FORMING_PART_RANGE_END_TARGETS.has(entry.target) &&
+        previousItem.kind === item.kind &&
+        previousItem.article === item.article
+      ) {
+        previousItem.tail = `${previousItem.tail} to ${item.tail}`;
+      } else if (item) {
         pdfStyleItems.push(item);
       } else {
         allPdfStyle = false;
