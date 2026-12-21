@@ -1617,6 +1617,7 @@ export function parseTextWithMarkers(
             referenceId: marker.tableNoteId!,
             displayText: getNoteLabel(marker.tableNoteId!),
             interactive,
+            tableNote: true,
           })
         );
         lastIndex = skipWhitespaceBeforePunctuation(sanitizedText, marker.end);

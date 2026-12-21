@@ -256,6 +256,10 @@
   color: var(--typography-color-primary, #313132);
 }
 
+.reading-view__appendix-note[id="nbc.divA.part2.appendix.appnote2"] .reading-view__appendix-division > h4 {
+  font-weight: 400;
+}
+
 .reading-view__appendix-note > h5,
 .reading-view__appendix-note-title {
   line-height: 1.3;

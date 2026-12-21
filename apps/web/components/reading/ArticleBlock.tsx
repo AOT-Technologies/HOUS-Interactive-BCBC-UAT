@@ -32,6 +32,7 @@ const LETTERED_TABLE_ARTICLE_IDS = new Set([
   'nbc.divBV2.part9.sect26.subsect2.art1',
   'nbc.divBV2.part9.sect10.subsect14.art4',
   'nbc.divBV2.part9.sect10.subsect14.art5',
+  'nbc.divBV2.part9.sect15.subsect4.art2',
   'nbc.divBV2.part9.sect27.subsect5.art4',
 ]);
 

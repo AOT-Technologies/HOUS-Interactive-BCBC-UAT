@@ -1708,7 +1708,15 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       (note.id.startsWith('nbc.divB.part1.appendix.') ||
         note.id.startsWith('nbc.divB.part5.appendix.') ||
         note.id.startsWith('nbc.divB.part6.appendix.') ||
-        (note.id.startsWith('nbc.divB.part10.appendix.') && note.id !== 'nbc.divB.part10.appendix.appnote5')) &&
+        (note.id.startsWith('nbc.divB.part10.appendix.') && note.id !== 'nbc.divB.part10.appendix.appnote5') ||
+        [
+          'nbc.divBV2.part9.appendix.appnote203',
+          'nbc.divBV2.part9.appendix.appnote203a',
+          'nbc.divBV2.part9.appendix.appnote204',
+          'nbc.divBV2.part9.appendix.appnote205',
+          'nbc.divBV2.part9.appendix.appnote206',
+          'nbc.divBV2.part9.appendix.appnote207',
+        ].includes(note.id)) &&
       !/[.?!:]$/.test(noteTitle)
         ? `${noteTitle}.`
         : noteTitle;
