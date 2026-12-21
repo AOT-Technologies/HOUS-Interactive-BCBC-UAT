@@ -20,6 +20,7 @@ interface CrossReferenceLinkProps {
   preserveDisplayText?: boolean;
   currentDivision?: string;
   followedByPeriod?: boolean;
+  tableNote?: boolean;
 }
 
 type ApplicationNoteMeta = {
@@ -48,6 +49,7 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
   preserveDisplayText = false,
   currentDivision,
   followedByPeriod = false,
+  tableNote = false,
 }) => {
   const { openReference, navigateReference } = useCrossReferenceContext();
   const searchParams = useSearchParams();
@@ -300,7 +302,7 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
 
   if (!interactive || isNonLinkExternalReference) {
     return (
-      <span className={isNonLinkExternalReference ? undefined : 'cross-reference-link cross-reference-link--non-interactive'}>
+      <span className={isNonLinkExternalReference ? undefined : `cross-reference-link cross-reference-link--non-interactive${tableNote ? ' cross-reference-link--table-note' : ''}`}>
         {effectiveDisplayText}
       </span>
     );
@@ -311,7 +313,7 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
   return (
     <button
       type="button"
-      className="cross-reference-link cross-reference-link--interactive"
+      className={`cross-reference-link cross-reference-link--interactive${tableNote ? ' cross-reference-link--table-note' : ''}`}
       aria-haspopup={modalType ? 'dialog' : undefined}
       onClick={(event) => {
         if (isGlossaryTermReference) {

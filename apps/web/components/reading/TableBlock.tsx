@@ -185,7 +185,10 @@ const renderFormattedText = (
     } else if (/^\^\{/.test(token)) {
       const superText = token.replace(/^\^\{/, '').replace(/\}$/, '');
       nodes.push(
-        <sup key={`table-sup-${chunkIndex}`}>
+        <sup
+          key={`table-sup-${chunkIndex}`}
+          className={/^(\(\d+\)\s*)+$/.test(superText.trim()) ? 'table-block__note-marker' : undefined}
+        >
           {parseTextWithMarkers(superText, [], interactive, [], localLists, renderContext)}
         </sup>
       );
@@ -704,7 +707,10 @@ const formatFormingPartItems = (items: FormingPartItem[]): string => {
   }
 
   const texts = runs.map((run) => {
-    const pretext = run.items.length > 1 ? `${run.kind}s` : run.kind;
+    const pretext =
+      run.items.length > 1 || run.items.some((item) => item.tail.includes(' to '))
+        ? `${run.kind}s`
+        : run.kind;
     if (run.kind === 'Article') {
       return `${pretext} ${joinWithAnd(run.items.map((item) => `${item.article}.`))}`;
     }
@@ -1564,7 +1570,9 @@ export const TableBlock: React.FC<TableBlockProps> = ({
       : formatFormingPartText(formingPartEntries);
   const formingPartText = LOWERCASE_FORMING_PART_TABLE_IDS.has(rawTable.id)
     ? formattedFormingPartText?.replace(/^Forming Part/, 'Forming part') ?? null
-    : formattedFormingPartText;
+    : rawTable.id === 'nbc.divBV2.part9.sect36.subsect2.art8.table3'
+      ? formattedFormingPartText?.replace('9.36.2.8.(1)', '9.36.2.8. (1)') ?? null
+      : formattedFormingPartText;
 
   const structure = activeRevision?.structure ?? rawTable.structure;
   const hasDirectRows = Array.isArray(table.rows) && table.rows.length > 0;
