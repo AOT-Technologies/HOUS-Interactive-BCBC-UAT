@@ -61,6 +61,15 @@
   vertical-align: baseline;
 }
 
+.cross-reference-link--bracketed {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.cross-reference-link__bracket {
+  color: var(--typography-color-primary, #313132);
+}
+
 .cross-reference-link--non-interactive {
   cursor: default;
   text-decoration: none;

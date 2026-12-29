@@ -9,6 +9,7 @@ import { SentenceBlock } from '../components/reading/SentenceBlock';
 import type { ReferenceRenderContext } from './cross-reference';
 import type { Sentence } from '@bc-building-code/bcbc-parser';
 import { useStandardsMapStore } from '../stores/standards-map-store';
+import { useGlossaryStore } from '../stores/glossary-store';
 import { useVersionStore } from '../stores/version-store';
 
 const getElementsByType = (
@@ -685,6 +686,18 @@ describe('parseTextWithMarkers - objective-based code references', () => {
     expect(crossRefs[0].props.displayText).toBe('(www.scc.ca)');
   });
 
+  it('keeps the brackets around a web address on the same line as the link', () => {
+    const url = 'https://doi.org/10.23687/b1bd3cf0-0672-47f4-8bfa-290ae75fde9b';
+    const nodes = parseTextWithMarkers(`Go to the Tool ([REF:external:${url}:${url}] ). Next.`, [], true);
+    const [link] = getElementsByType(nodes, CrossReferenceLink);
+
+    expect(link.props.displayText).toBe(url);
+    expect(link.props.openingText).toBe('(');
+    expect(link.props.closingText).toBe(').');
+    expect(nodes[0]).toBe('Go to the Tool ');
+    expect(nodes[nodes.length - 1]).toBe(' Next.');
+  });
+
   it('parses external references with explicit label text', () => {
     useStandardsMapStore.setState({
       cache: new Map([
@@ -928,5 +941,31 @@ describe('parseTextWithMarkers - nested lists', () => {
     // Sub-list 3 items appear once each (not duplicated from sub-list 2)
     expect(screen.getAllByText(/individual panes/)).toHaveLength(1);
     expect(screen.getAllByText(/not supported by mullions/)).toHaveLength(1);
+  });
+});
+
+describe('parseTextWithMarkers - superscripts', () => {
+  it('marks bracketed note numbers in superscript apart from exponents', () => {
+    const { container } = render(<p>{parseTextWithMarkers('plans.^{(1)} and 2 kN/m^{3}', [], true)}</p>);
+    const [note, exponent] = Array.from(container.querySelectorAll('sup'));
+    expect(note.textContent).toBe('(1)');
+    expect(note.hasAttribute('data-note-reference')).toBe(true);
+    expect(exponent.textContent).toBe('3');
+    expect(exponent.hasAttribute('data-note-reference')).toBe(false);
+  });
+});
+
+describe('parseTextWithMarkers - terms without a definition', () => {
+  it('shows the term without hover or click', () => {
+    useGlossaryStore.setState({
+      glossaryMap: new Map([['trt', { id: 'trt', term: 'Street', definition: 'means a highway' }]]),
+    });
+    render(<p>{parseTextWithMarkers('[REF:term:swg:sewage] in a [REF:term:trt:street]', [], true)}</p>);
+    expect(screen.getByText('sewage')).toHaveClass(
+      'glossary-term--non-interactive',
+      'glossary-term--undefined'
+    );
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button')).toHaveTextContent('street');
   });
 });

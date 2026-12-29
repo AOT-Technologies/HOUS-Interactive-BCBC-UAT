@@ -73,6 +73,19 @@
   font-weight: var(--typography-font-weights-regular, 400);
 }
 
+.figure-block[id="nbc.divB.part4.appendix.appnote36.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote40.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote42.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote44.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote45.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote46.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote47.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote48.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote49.figure1"] :is(.figure-block__number, .figure-block__title),
+.figure-block[id="nbc.divB.part4.appendix.appnote50.figure1"] :is(.figure-block__number, .figure-block__title) {
+  font-weight: var(--typography-font-weights-regular, 400);
+}
+
 .figure-block__note {
   margin: 0.25rem 0;
   font: var(--typography-regular-small, 400 0.95rem/1.45 'BCSans', sans-serif);

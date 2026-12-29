@@ -157,14 +157,23 @@ export const DivisionAppendixRenderer: React.FC<DivisionAppendixRendererProps> =
       })
       : paragraph.lists;
 
+    const datedRevision = effectiveDate
+      ? ((paragraph as AppendixParagraph & { revisions?: Array<{ effective_date?: string; content?: string }> })
+        .revisions ?? [])
+        .filter((revision) => (revision.effective_date ?? '') <= effectiveDate)
+        .sort((a, b) => (b.effective_date ?? '').localeCompare(a.effective_date ?? ''))[0]
+      : undefined;
+    const paragraphContent =
+      typeof datedRevision?.content === 'string' ? datedRevision.content : (paragraph.content || '');
+
     let contentBulletedCount = 0;
     const normalizedContent =
       appendixUsesAlphabeticStyle && normalizedLists?.some((l) => l.type === 'alphabetic' || l.type === 'roman')
-        ? (paragraph.content || '').replace(/\[LIST:bulleted\]/gi, () => {
+        ? paragraphContent.replace(/\[LIST:bulleted\]/gi, () => {
           contentBulletedCount++;
           return contentBulletedCount === 1 ? '[LIST:alphabetic]' : '[LIST:roman]';
         })
-        : (paragraph.content || '');
+        : paragraphContent;
 
     const content = parseTextWithMarkers(
       normalizedContent,

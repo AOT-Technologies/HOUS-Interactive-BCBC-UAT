@@ -11,6 +11,7 @@ import { ContentRenderer } from './ContentRenderer';
 import { parseTextWithMarkers } from '../../lib/text-parsing';
 import type { ReferenceRenderContext } from '../../lib/cross-reference';
 import { formatNumberedTitle } from '../../lib/title-formatting';
+import { resolvePartSeeAlso } from './PartTitle';
 import './ArticleBlock.css';
 
 type RawFormingPartEntry = { type: string; target: string };
@@ -102,8 +103,11 @@ export const ArticleBlock: React.FC<ArticleBlockProps> = ({
   effectiveDate,
   interactive = true
 }) => {
-  const articleWithSeeAlso = article as Article & { see_also?: string };
-  const seeAlsoText = articleWithSeeAlso.see_also?.trim();
+  const articleWithSeeAlso = article as Article & {
+    see_also?: string;
+    see_also_revisions?: Array<{ effective_date: string; content: string }>;
+  };
+  const seeAlsoText = resolvePartSeeAlso(articleWithSeeAlso.see_also, articleWithSeeAlso.see_also_revisions, effectiveDate);
   const articleNoteText = (article as Article & { note?: string }).note?.trim();
   const fullArticleNumber = subsectionNumberPrefix
     ? `${subsectionNumberPrefix}.${article.number}`

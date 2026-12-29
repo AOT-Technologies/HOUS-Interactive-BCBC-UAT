@@ -200,6 +200,7 @@ export function getSectionFetchPath(version: string, referenceId: string): strin
 }
 
 const ALWAYS_LINKED_REFERENCE_IDS = new Set([
+  'nbc.divB.part4.sect1.subsect2.art1.table1',
   'nbc.divB.part7.sect2.subsect1.art1.table1',
   'nbc.divB.part8.sect3.subsect1.art1.table1',
   'nbc.divB.part3.sect10.subsect1.art1.table1',

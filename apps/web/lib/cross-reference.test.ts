@@ -89,6 +89,7 @@ describe('shouldSuppressReferenceInContext', () => {
       ['nbc.divBV2.part9.sect21.subsect2.art5', 'nbc.divBV2.part9.sect21.subsect2.art5.table2'],
       ['nbc.divBV2.part9.sect24.subsect2.art1', 'nbc.divBV2.part9.sect24.subsect2.art1.table1'],
       ['nbc.divBV2.part9.sect24.subsect2.art5', 'nbc.divBV2.part9.sect24.subsect2.art5.table1'],
+      ['nbc.divB.part4.sect1.subsect2.art1', 'nbc.divB.part4.sect1.subsect2.art1.table1'],
       ['nbc.divB.part5.sect9.subsect1.art1', 'nbc.divB.part5.sect9.subsect1.art1.table1'],
     ];
 

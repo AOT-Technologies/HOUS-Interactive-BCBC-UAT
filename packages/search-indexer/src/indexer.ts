@@ -116,6 +116,7 @@ interface BCBCRevision {
   text?: string;
   title?: string;
   content?: any[];
+  structure?: any;
 }
 
 interface BCBCGlossaryEntry {
@@ -1014,6 +1015,17 @@ function createArticleDocument(
   } as SearchDocument;
 }
 
+function resolveRevisedTable(table: BCBCContent): BCBCContent {
+  if (table.title || !table.revisions?.length) return table;
+
+  const latest = [...table.revisions]
+    .sort((a, b) => a.effective_date.localeCompare(b.effective_date))
+    .filter((revision) => revision.structure)
+    .pop();
+
+  return latest ? { ...table, title: latest.title, structure: latest.structure } : table;
+}
+
 /**
  * Create table document
  */
@@ -1033,8 +1045,9 @@ function createTableDocument(
   const urlPath = `/code/${division.id}/${part.number}/${section.number}/${subsection.number}/${article.number}#${table.id}`;
 
   // Extract text from table
-  const { text, referenceIds } = extractTableText(table, config.textExtraction, config.references);
-  const title = table.title || `Table ${tableNum}`;
+  const resolvedTable = resolveRevisedTable(table);
+  const { text, referenceIds } = extractTableText(resolvedTable, config.textExtraction, config.references);
+  const title = resolvedTable.title || `Table ${tableNum}`;
 
   // searchPriority reflects hierarchy level only; amendment boost is applied at runtime
   const priority = config.contentTypes.table.priority;

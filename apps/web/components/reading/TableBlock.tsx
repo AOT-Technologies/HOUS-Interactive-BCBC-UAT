@@ -763,9 +763,42 @@ const LOWERCASE_FORMING_PART_TABLE_IDS = new Set<string>([
 ]);
 
 const FORMING_PART_RANGE_END_TARGETS = new Set<string>([
+  'nbc.divB.part3.sect2.subsect3.art7.sent4',
   'nbc.divB.part4.sect1.subsect8.art18.sent3',
   'nbc.divBV2.part9.sect36.subsect2.art8.sent9',
 ]);
+
+const FORMING_PART_TEXT_BY_TABLE_ID: Record<string, string> = {
+  'nbc.divB.part4.sect1.subsect3.art2.table1':
+    'Forming Part of Sentences 4.1.3.2.(2) and (5) to (10), and 4.2.4.1.(3)',
+  'nbc.divB.part4.sect1.subsect3.art2.table2':
+    'Forming Part of Sentences 4.1.3.2.(2), (5) to (8), and (10)',
+};
+
+const COLUMN_WIDTHS_REM_BY_TABLE_ID: Record<string, number[]> = {
+  'nbc.divB.appendixC.table2': [12.5, 5.5, 5.5, 5.5, 5.5, 5.5, 7.98, 5.6, 6.8, 5.5, 5.5, 6, 9.6, 5.5, 5.5, 5.5, 5.5],
+  'nbc.divBV2.part9.sect15.subsect4.art2.table1': [13, 10, 10, 10, 10, 10],
+  'nbc.divBV2.part9.sect15.subsect4.art2.table2': [13, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5],
+};
+
+const REINFORCEMENT_SPACING_TABLE_IDS = new Set<string>([
+  'nbc.divBV2.part9.sect15.subsect4.art2.table2',
+]);
+
+const breakReinforcementSpacing = (text: string): string =>
+  text
+    .replace(/ or (?=\d)/g, ' or\n')
+    .replace(/\bat ?(?!800\b)(?=\d)/g, 'at\n')
+    .replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0');
+
+const withReinforcementSpacingBreaks = (
+  content: string | TableCellContent[]
+): string | TableCellContent[] =>
+  typeof content === 'string'
+    ? breakReinforcementSpacing(content)
+    : content.map((item) =>
+      item.type === 'text' ? { ...item, value: breakReinforcementSpacing(item.value || '') } : item
+    );
 
 const NO_FORMING_PART_TABLE_IDS = new Set<string>([
   'nbc.divBV2.part9.appendix.appnote134b.table1',
@@ -1567,12 +1600,14 @@ export const TableBlock: React.FC<TableBlockProps> = ({
     ? null
     : appnoteFormingPartNumber
       ? `Forming Part of Note ${appnoteFormingPartNumber}`
-      : formatFormingPartText(formingPartEntries);
+      : FORMING_PART_TEXT_BY_TABLE_ID[rawTable.id ?? ''] ?? formatFormingPartText(formingPartEntries);
   const formingPartText = LOWERCASE_FORMING_PART_TABLE_IDS.has(rawTable.id)
     ? formattedFormingPartText?.replace(/^Forming Part/, 'Forming part') ?? null
     : rawTable.id === 'nbc.divBV2.part9.sect36.subsect2.art8.table3'
       ? formattedFormingPartText?.replace('9.36.2.8.(1)', '9.36.2.8. (1)') ?? null
-      : formattedFormingPartText;
+      : rawTable.id === 'nbc.divBV2.part9.sect32.subsect3.art5.table1'
+        ? formattedFormingPartText?.replace('Sentence', 'Clause') ?? null
+        : formattedFormingPartText;
 
   const structure = activeRevision?.structure ?? rawTable.structure;
   const hasDirectRows = Array.isArray(table.rows) && table.rows.length > 0;
@@ -1586,9 +1621,19 @@ export const TableBlock: React.FC<TableBlockProps> = ({
         }))
         : [
           ...normalizeRows(structure?.header_rows || [], true, effectiveDate, 'header-row'),
-          ...normalizeRows(structure?.body_rows || [], false, effectiveDate, 'body-row'),
+          ...normalizeRows(structure?.body_rows || [], false, effectiveDate, 'body-row').map((row) =>
+            REINFORCEMENT_SPACING_TABLE_IDS.has(rawTable.id ?? '')
+              ? {
+                ...row,
+                cells: row.cells.map((cell) => ({
+                  ...cell,
+                  content: withReinforcementSpacingBreaks(cell.content),
+                })),
+              }
+              : row
+          ),
         ],
-    [effectiveDate, hasDirectRows, structure, table.rows]
+    [effectiveDate, hasDirectRows, rawTable.id, structure, table.rows]
   );
 
   const headerRows = useMemo(
@@ -1623,8 +1668,17 @@ export const TableBlock: React.FC<TableBlockProps> = ({
     [bodyRows, displayHeaderRows, normalizedRows]
   );
   const { preferHorizontalScroll, minWidthRem, columnWidthsRem, columnProfiles } = useMemo(
-    () => analyzeTableWidth(displayRows, Math.max(...displayRows.map(getColumnCount), 0)),
-    [displayRows]
+    () => {
+      const analysis = analyzeTableWidth(displayRows, Math.max(...displayRows.map(getColumnCount), 0));
+      const fixedWidths = COLUMN_WIDTHS_REM_BY_TABLE_ID[rawTable.id ?? ''];
+      if (!fixedWidths || fixedWidths.length !== analysis.columnWidthsRem.length) return analysis;
+      return {
+        ...analysis,
+        columnWidthsRem: fixedWidths,
+        minWidthRem: fixedWidths.reduce((total, width) => total + width, 0),
+      };
+    },
+    [displayRows, rawTable.id]
   );
   useEffect(() => {
     const updateAvailableWidth = () => {

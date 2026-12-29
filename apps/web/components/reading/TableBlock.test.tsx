@@ -719,6 +719,32 @@ describe('TableBlock', () => {
   });
 
   it.each([
+    [
+      'table1',
+      ['sect1.subsect3.art2.sent2', 'sect1.subsect3.art2.sent5', 'sect1.subsect3.art2.sent10', 'sect2.subsect4.art1.sent3'],
+      'Forming Part of Sentences 4.1.3.2.(2) and (5) to (10), and 4.2.4.1.(3)',
+    ],
+    [
+      'table2',
+      ['sect1.subsect3.art2.sent2', 'sect1.subsect3.art2.sent5', 'sect1.subsect3.art2.sent8', 'sect1.subsect3.art2.sent10'],
+      'Forming Part of Sentences 4.1.3.2.(2), (5) to (8), and (10)',
+    ],
+  ])('writes the forming part caption of 4.1.3.2. %s with the PDF ranges', (tableId, targets, expected) => {
+    const table = {
+      id: `nbc.divB.part4.sect1.subsect3.art2.${tableId}`,
+      type: 'table',
+      title: 'Title',
+      headers: [['Header']],
+      rows: [{ cells: [{ content: 'Data' }] }],
+      forming_part: targets.map((target) => ({ type: 'internal', target: `nbc.divB.part4.${target}`, display_type: 'long' })),
+    } as unknown as Table;
+
+    render(<TableBlock table={table} />);
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it.each([
     ['nbc.divB.part10.sect2.subsect3.art3.table4', 'Forming part of Sentences 10.2.3.3.(1) and (2)'],
     ['nbc.divB.part3.sect1.subsect2.art1.table1', 'Forming Part of Sentences 10.2.3.3.(1) and (2)'],
   ])('writes the forming part caption of %s with the PDF letter case', (id, expected) => {
@@ -1400,5 +1426,34 @@ describe('TableBlock', () => {
     expect(headingAt('2025-03-10')).toBe(true);
     expect(headingAt('2025-06-16')).toBe(false);
     expect(headingAt(undefined)).toBe(false);
+  });
+
+  it('places the reinforcement spacing values of Table 9.15.4.2.-B on the lines used in the PDF', () => {
+    const table = {
+      id: 'nbc.divBV2.part9.sect15.subsect4.art2.table2',
+      type: 'table',
+      title: 'Test Table',
+      structure: {
+        body_rows: [
+          {
+            id: 'row1',
+            type: 'body_row',
+            cells: ['1-15M at 1 800', '2-15M at 800', '1-20M at 800 or 2-15M at 1000', '1-20M at1 200'].map((value) => ({
+              content: [{ type: 'text', value }],
+            })),
+          },
+        ],
+      },
+    } as unknown as Table;
+
+    const { container } = render(<TableBlock table={table} />);
+    expect(Array.from(container.querySelectorAll('td')).map((cell) =>
+      cell.innerHTML.replace(/<br\s*\/?>/g, '\n').replace(/&nbsp;/g, '\u00a0').replace(/<[^>]+>/g, '')
+    )).toEqual([
+      '1-15M at\n1\u00a0800',
+      '2-15M at 800',
+      '1-20M at 800 or\n2-15M at\n1000',
+      '1-20M at\n1\u00a0200',
+    ]);
   });
 });

@@ -223,8 +223,38 @@
   margin-top: 0;
 }
 
-.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div16"] > p + p {
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote4.div1"] > p + p,
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div4"] > p + p,
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div5"] > p + p,
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div7"] > p + p,
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div13"] > p + p,
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div16"] > p + p,
+.reading-view__appendix-division[id="nbc.divA.part1.appendix.appnote7.div20"] > p + p {
   margin-top: 0.75rem;
+}
+
+.reading-view__appendix-division[id^="nbc.divB.appendixC."] > :is(p, div, ul, ol) + :is(p, div) {
+  margin-top: 0.75rem;
+}
+
+.reading-view__appendix-division[id^="nbc.divB.appendixC."] sup[data-note-reference] {
+  font-size: 0.6em;
+  line-height: 1;
+  vertical-align: baseline;
+  top: -0.1em;
+}
+
+.reading-view__appendix-notes > :is(
+  [id="nbc.divB.appendixC.div22.para4"],
+  [id="nbc.divB.appendixC.div22.para5"],
+  [id="nbc.divB.appendixC.div22.para6"],
+  [id="nbc.divB.appendixC.div22.para8"],
+  [id="nbc.divB.appendixC.div22.para9"],
+  [id="nbc.divB.appendixC.div22.para11"],
+  [id="nbc.divB.appendixC.div22.para12"],
+  [id="nbc.divB.appendixC.div22.para13"]
+) {
+  padding-left: 2.5rem;
 }
 
 .reading-view__appendix-note[id="nbc.divB.part6.appendix.appnote22"] .structuredList--bulleted {
