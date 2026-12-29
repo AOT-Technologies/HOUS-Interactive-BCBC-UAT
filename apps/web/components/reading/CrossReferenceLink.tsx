@@ -21,6 +21,8 @@ interface CrossReferenceLinkProps {
   currentDivision?: string;
   followedByPeriod?: boolean;
   tableNote?: boolean;
+  openingText?: string;
+  closingText?: string;
 }
 
 type ApplicationNoteMeta = {
@@ -50,6 +52,8 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
   currentDivision,
   followedByPeriod = false,
   tableNote = false,
+  openingText,
+  closingText,
 }) => {
   const { openReference, navigateReference } = useCrossReferenceContext();
   const searchParams = useSearchParams();
@@ -303,7 +307,9 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
   if (!interactive || isNonLinkExternalReference) {
     return (
       <span className={isNonLinkExternalReference ? undefined : `cross-reference-link cross-reference-link--non-interactive${tableNote ? ' cross-reference-link--table-note' : ''}`}>
+        {openingText}
         {effectiveDisplayText}
+        {closingText}
       </span>
     );
   }
@@ -313,7 +319,7 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
   return (
     <button
       type="button"
-      className={`cross-reference-link cross-reference-link--interactive${tableNote ? ' cross-reference-link--table-note' : ''}`}
+      className={`cross-reference-link cross-reference-link--interactive${tableNote ? ' cross-reference-link--table-note' : ''}${openingText ? ' cross-reference-link--bracketed' : ''}`}
       aria-haspopup={modalType ? 'dialog' : undefined}
       onClick={(event) => {
         if (isGlossaryTermReference) {
@@ -334,7 +340,9 @@ export const CrossReferenceLink: React.FC<CrossReferenceLinkProps> = ({
           <path d="M13 8C13 8.55208 12.5521 9 12 9C11.4479 9 11 8.55208 11 8C11 7.44792 11.4479 7 12 7C12.5521 7 13 7.44792 13 8ZM10 11C10 10.6313 10.2979 10.3333 10.6667 10.3333H12C12.3688 10.3333 12.6667 10.6313 12.6667 11V15.6667H13.3333C13.7021 15.6667 14 15.9646 14 16.3333C14 16.7021 13.7021 17 13.3333 17H10.6667C10.2979 17 10 16.7021 10 16.3333C10 15.9646 10.2979 15.6667 10.6667 15.6667H11.3333V11.6667H10.6667C10.2979 11.6667 10 11.3688 10 11Z" fill="white"/>
         </svg>
       </span>
+      {openingText && <span className="cross-reference-link__bracket">{openingText}</span>}
       <span className="cross-reference-link__text">{effectiveDisplayText}</span>
+      {closingText && <span className="cross-reference-link__bracket">{closingText}</span>}
     </button>
   );
 };

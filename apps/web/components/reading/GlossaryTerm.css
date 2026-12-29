@@ -63,6 +63,10 @@
   text-decoration: none;
 }
 
+.glossary-term--undefined {
+  color: inherit;
+}
+
 /* Tooltip styles - desktop only */
 .glossary-tooltip {
   padding: 12px 16px;
@@ -88,7 +92,7 @@
   content: '';
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: var(--glossary-tooltip-arrow-left, 50%);
   transform: translateX(-50%);
   border: 6px solid transparent;
   border-top-color: #313132;

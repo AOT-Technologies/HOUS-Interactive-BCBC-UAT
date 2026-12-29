@@ -72,13 +72,22 @@ export const SentenceBlock: React.FC<SentenceBlockProps> = ({
         }
         : list
   );
-  const sentenceSeeAlso = resolveSeeAlsoText(
-    (filteredSentence as Sentence & { see_also?: string | Array<{ content?: string }> }).see_also
-  );
+  const datedRevision = effectiveDate
+    ? (sentence.revisions ?? [])
+      .filter((revision) => revision.effective_date <= effectiveDate)
+      .sort((a, b) => b.effective_date.localeCompare(a.effective_date))[0]
+    : undefined;
+  const seeAlsoInDatedText =
+    !!datedRevision && !('see_also' in datedRevision) && /\(See /.test(datedRevision.text ?? '');
+  const sentenceSeeAlso = seeAlsoInDatedText
+    ? undefined
+    : resolveSeeAlsoText(
+      (filteredSentence as Sentence & { see_also?: string | Array<{ content?: string }> }).see_also
+    );
 
   return (
     <div className="sentenceBlock" id={filteredSentence.id}>
-      <span className="sentenceNumber">{filteredSentence.number})</span>
+      {String(filteredSentence.number ?? '') !== '' ? <span className="sentenceNumber">{filteredSentence.number})</span> : null}
       <div className="sentenceContent">
         <div className="sentenceText">
           {parseTextWithMarkers(

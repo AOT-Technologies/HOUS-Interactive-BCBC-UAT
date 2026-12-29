@@ -439,8 +439,21 @@ function resolveAppendixContentBlock<T extends AppendixContentBlockNode>(
   block: T,
   effectiveDate?: string
 ): T | null {
-  const resolved = applyRevision(block, effectiveDate);
-  if (!resolved) return null;
+  const applied = applyRevision(block, effectiveDate);
+  if (!applied) return null;
+
+  const revisionInForce = getApplicableRevision(block.revisions, effectiveDate);
+  const latestRevision = Array.isArray(block.revisions) && block.revisions.length > 0
+    ? sortByEffectiveDateDesc(block.revisions)[0]
+    : undefined;
+  const usesEarlierParagraphs = Boolean(
+    revisionInForce &&
+    latestRevision &&
+    revisionInForce !== latestRevision &&
+    !Array.isArray(revisionInForce.content) &&
+    Array.isArray(revisionInForce.paragraphs)
+  );
+  const resolved: T = usesEarlierParagraphs ? ({ ...applied, content: undefined } as T) : applied;
 
   const paragraphs = Array.isArray(resolved.paragraphs)
     ? mapResolvedArray(resolved.paragraphs as ContentNode[], (paragraph) =>

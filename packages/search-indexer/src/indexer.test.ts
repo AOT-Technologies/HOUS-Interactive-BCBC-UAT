@@ -688,6 +688,41 @@ describe('application note indexing', () => {
 });
 
 describe('table indexing with actual data format', () => {
+  it('should index a table revised as a whole from its latest revision', () => {
+    const structure = (value: string) => ({
+      columns: 1,
+      body_rows: [{ id: 'row1', type: 'body_row', cells: [{ content: [{ type: 'text', value }] }] }],
+    });
+    const level = (id: string, type: string, extra: object) => ({ id, type, number: 1, title: type, ...extra });
+    const table = {
+      id: 'nbc.divA.part1.sect1.subsect1.art1.table1',
+      type: 'table',
+      title: '',
+      structure: { columns: null, body_rows: [] },
+      revisions: [
+        { type: 'original', effective_date: '2024-03-08', title: 'Original Title', structure: structure('Original cell') },
+        { type: 'revision', effective_date: '2025-06-16', title: 'Revised Title', structure: structure('Revised cell') },
+      ],
+    };
+    const article = level('nbc.divA.part1.sect1.subsect1.art1', 'article', { content: [table] });
+    const subsection = level('nbc.divA.part1.sect1.subsect1', 'subsection', { articles: [article] });
+    const section = level('nbc.divA.part1.sect1', 'section', { subsections: [subsection] });
+    const part = level('nbc.divA.part1', 'part', { sections: [section] });
+    const mockData = {
+      document_type: 'bc_building_code',
+      version: '2024',
+      divisions: [{ id: 'nbc.divA', type: 'division', letter: 'A', title: 'Compliance', parts: [part] }],
+    };
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { documents } = buildSearchIndex(mockData as any);
+    const tableDoc = documents.find((d) => d.type === 'table');
+
+    expect(tableDoc?.title).toBe('Revised Title');
+    expect(tableDoc?.text).toContain('Revised cell');
+    expect(tableDoc?.text).not.toContain('Original cell');
+  });
+
   it('should index table content from header_rows and body_rows', () => {
     const mockData = {
       document_type: 'bc_building_code',

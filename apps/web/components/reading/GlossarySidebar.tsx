@@ -106,6 +106,7 @@ export const GlossarySidebar: React.FC = () => {
     if (glossarySidebarOpen) return;
     setSearchQuery('');
     setActiveLetter('ALL');
+    lastAutoFilterTermRef.current = null;
   }, [glossarySidebarOpen]);
 
   useEffect(() => {

@@ -20,7 +20,6 @@
   margin: 0 0 12px 0;
 }
 
-.articleBlock[data-article-id="nbc.divBV2.part9.sect10.subsect9.art19"] > .articleHeading,
 .articleBlock[data-article-id="nbc.divBV2.part9.sect4.subsect2.art2"] > .articleHeading,
 .articleHeading.articleHeading--regular {
   font-weight: var(--typography-font-weights-regular, 400);

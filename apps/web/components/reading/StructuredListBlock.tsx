@@ -25,6 +25,7 @@ const TEXT_LABELS: Array<[string, string]> = [
   ['For a 3.5 kPa specified snow load', '(a)'],
   ['single [REF:term:dwllng-n:dwelling units] ,', '(a)'],
   ['site-specific spectra,', '(a)'],
+  ['ground motion time histories,', '(a)'],
   // "A.", "B.": Note A-9.36.2.4.(1); "a)", "b)": Article D-2.6.6.; "(i)", "(ii)": Note A-9.36.2.4.(1) example.
   ['calculate the effective thermal resistance', 'A.'],
   ['1.0 [EQ:inline:eg02535a]', 'a)'],

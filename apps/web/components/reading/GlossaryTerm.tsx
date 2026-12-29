@@ -38,11 +38,12 @@ export const GlossaryTerm: React.FC<GlossaryTermProps> = ({
   interactive = true,
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
-  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
+  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0, arrowLeft: 0 });
   const [tooltipPlacement, setTooltipPlacement] = useState<'top' | 'bottom'>('top');
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const termRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
+  const hoveredLineRef = useRef(0);
 
   const getTerm = useGlossaryStore((s) => s.getTerm);
   const loadGlossary = useGlossaryStore((s) => s.loadGlossary);
@@ -59,8 +60,19 @@ export const GlossaryTerm: React.FC<GlossaryTermProps> = ({
 
   const definition = getTerm(termId) ?? getTerm(text);
 
-  const handleMouseEnter = useCallback(() => {
+  const handleMouseEnter = useCallback((e: React.MouseEvent<HTMLSpanElement>) => {
     if (!interactive || !definition) return;
+    const lineRects = Array.from(e.currentTarget.getClientRects());
+    hoveredLineRef.current = Math.max(
+      0,
+      lineRects.findIndex(
+        (rect) =>
+          e.clientX >= rect.left - 1 &&
+          e.clientX <= rect.right + 1 &&
+          e.clientY >= rect.top - 1 &&
+          e.clientY <= rect.bottom + 1
+      )
+    );
     hoverTimeoutRef.current = setTimeout(() => {
       setShowTooltip(true);
     }, 200);
@@ -82,8 +94,8 @@ export const GlossaryTerm: React.FC<GlossaryTermProps> = ({
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
     }
-    openGlossarySidebar(termId);
-  }, [interactive, termId, openGlossarySidebar]);
+    openGlossarySidebar(definition?.id ?? termId);
+  }, [interactive, definition, termId, openGlossarySidebar]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -110,25 +122,29 @@ export const GlossaryTerm: React.FC<GlossaryTermProps> = ({
 
     const spacing = 8;
     const viewportPadding = 8;
-    const termRect = termRef.current.getBoundingClientRect();
+    const termRect =
+      termRef.current.getClientRects()[hoveredLineRef.current] ??
+      termRef.current.getBoundingClientRect();
     const tooltipRect = tooltipRef.current.getBoundingClientRect();
 
-    let left = termRect.left + termRect.width / 2 - tooltipRect.width / 2;
+    const termCenter = termRect.left + termRect.width / 2;
+    let left = termCenter - tooltipRect.width / 2;
     left = Math.max(
       viewportPadding,
       Math.min(left, window.innerWidth - tooltipRect.width - viewportPadding)
     );
+    const arrowLeft = Math.max(16, Math.min(termCenter - left, tooltipRect.width - 16));
 
     const topPlacement = termRect.top - tooltipRect.height - spacing;
     if (topPlacement >= viewportPadding) {
       setTooltipPlacement('top');
-      setTooltipPosition({ top: topPlacement, left });
+      setTooltipPosition({ top: topPlacement, left, arrowLeft });
       return;
     }
 
     const bottomPlacement = termRect.bottom + spacing;
     setTooltipPlacement('bottom');
-    setTooltipPosition({ top: bottomPlacement, left });
+    setTooltipPosition({ top: bottomPlacement, left, arrowLeft });
   }, [showTooltip]);
 
   useLayoutEffect(() => {
@@ -148,10 +164,14 @@ export const GlossaryTerm: React.FC<GlossaryTermProps> = ({
     };
   }, [showTooltip, updateTooltipPosition]);
 
+  const hasNoDefinition = glossaryMap.size > 0 && !definition;
+
   // Non-interactive mode: plain italic text, no icon, no interactions
-  if (!interactive) {
+  if (!interactive || hasNoDefinition) {
     return (
-      <span className="glossary-term glossary-term--non-interactive">
+      <span
+        className={`glossary-term glossary-term--non-interactive${hasNoDefinition ? ' glossary-term--undefined' : ''}`}
+      >
         {text}
       </span>
     );
@@ -180,7 +200,13 @@ export const GlossaryTerm: React.FC<GlossaryTermProps> = ({
             ref={tooltipRef}
             className={`glossary-tooltip glossary-tooltip--portal glossary-tooltip--${tooltipPlacement}`}
             role="tooltip"
-            style={{ top: `${tooltipPosition.top}px`, left: `${tooltipPosition.left}px` }}
+            style={
+              {
+                top: `${tooltipPosition.top}px`,
+                left: `${tooltipPosition.left}px`,
+                '--glossary-tooltip-arrow-left': `${tooltipPosition.arrowLeft}px`,
+              } as React.CSSProperties
+            }
           >
             <span className="glossary-tooltip__term">{definition.term}</span>
             <span className="glossary-tooltip__definition">
