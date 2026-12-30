@@ -2,7 +2,7 @@
  { "document_type" : "bc_building_code",
   "version" : "2020",
   "canonical_version" : "1.0",
-  "generated_timestamp" : "2026-12-29T11:04:41.7208943+05:30",
+  "generated_timestamp" : "2026-12-29T16:31:52.0212187+05:30",
   "metadata" : 
   { "title" : "National Building Code of Canada 2020",
    "subtitle" : "Volume 1",
@@ -289428,9 +289428,9 @@
                   [ 
                    { "id" : "es008333q1",
                     "type" : "display",
-                    "latex" : "\n                                    W\n                                    =\n                                    w\n                                    \\\\times\n                                    [\n                                    Σ\n                                    sjs\n                                    \/\n                                    (\n                                    \n                                       storeys\n                                    \n                                    \n                                    \\\\times\n                                    \n                                    4.9\n                                    )\n                                    ]\n                                 ",
-                    "plainText" : "W=w×[Σsjs\/(\n                                       storeys\n                                    ×4.9)]",
-                    "mathml" : "<math display=\"block\">\n                                    <mi mathvariant=\"normal\">W<\/mi>\n                                    <mo>=<\/mo>\n                                    <mi mathvariant=\"normal\">w<\/mi>\n                                    <mo>×<\/mo>\n                                    <mo>[<\/mo>\n                                    <mi mathvariant=\"normal\">Σ<\/mi>\n                                    <mi mathvariant=\"normal\">sjs<\/mi>\n                                    <mo>\/<\/mo>\n                                    <mo>(<\/mo>\n                                    <mi mathvariant=\"normal\">\n                                       <mi mathvariant=\"normal\">storeys<\/mi>\n                                    <\/mi>\n                                    <mspace width=\"0.5em\"\/>\n                                    <mo>×<\/mo>\n                                    <mspace width=\"0.5em\"\/>\n                                    <mn>4.9<\/mn>\n                                    <mo>)<\/mo>\n                                    <mo>]<\/mo>\n                                 <\/math>",
+                    "latex" : "\n                                    W\n                                    =\n                                    w\n                                    \\\\times\n                                    [\n                                    Σ\n                                    sjs\n                                    \/\n                                    (\n                                    storeys\n                                    \n                                    \\\\times\n                                    \n                                    4.9\n                                    )\n                                    ]\n                                 ",
+                    "plainText" : "W=w×[Σsjs\/(storeys×4.9)]",
+                    "mathml" : "<math display=\"block\">\n                                    <mi mathvariant=\"normal\">W<\/mi>\n                                    <mo>=<\/mo>\n                                    <mi mathvariant=\"normal\">w<\/mi>\n                                    <mo>×<\/mo>\n                                    <mo>[<\/mo>\n                                    <mi mathvariant=\"normal\">Σ<\/mi>\n                                    <mi mathvariant=\"normal\">sjs<\/mi>\n                                    <mo>\/<\/mo>\n                                    <mo>(<\/mo>\n                                    <mi mathvariant=\"italic\">storeys<\/mi>\n                                    <mspace width=\"0.5em\"\/>\n                                    <mo>×<\/mo>\n                                    <mspace width=\"0.5em\"\/>\n                                    <mn>4.9<\/mn>\n                                    <mo>)<\/mo>\n                                    <mo>]<\/mo>\n                                 <\/math>",
                     "htmlSrc" : "graphics\/eg\/025\/eg02525a" } ],
                   "lists" : 
                   [ 
@@ -351192,7 +351192,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Heating Degree-Days of [REF:term:bldng:Building] Location,^{(1)} in Celsius Degree-Days" } ] } ] },
+                       "value" : "Heating Degree-Days of [REF:term:bldng:Building] Location, [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note1] in Celsius Degree-Days" } ] } ] },
                   
                   { "id" : "nbc.divBV2.part9.sect36.subsect2.art6.table3.rowh2",
                    "type" : "header_row",
@@ -351255,7 +351255,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Ceilings below attics^{(2)}" } ],
+                       "value" : "Ceilings below attics [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note2]" } ],
                      "align" : "left" },
                     
                     { "content" : 
@@ -351296,7 +351296,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Cathedral ceilings and roof decks^{(3)}" } ],
+                       "value" : "Cathedral ceilings and roof decks [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note3]" } ],
                      "align" : "left" },
                     
                     { "content" : 
@@ -351337,7 +351337,7 @@
                       { "content" : 
                        [ 
                         { "type" : "text",
-                         "value" : "Cathedral ceilings and flat roofs^{(3)}" } ],
+                         "value" : "Cathedral ceilings and flat roofs [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note3]" } ],
                        "align" : "left" },
                       
                       { "content" : 
@@ -351381,7 +351381,7 @@
                       { "content" : 
                        [ 
                         { "type" : "text",
-                         "value" : "Cathedral ceilings and roof decks^{(3)}" } ],
+                         "value" : "Cathedral ceilings and roof decks [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note3]" } ],
                        "align" : "left" },
                       
                       { "content" : 
@@ -351423,7 +351423,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Flat roofs^{(4)}" } ],
+                       "value" : "Flat roofs [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note4]" } ],
                      "align" : "left" },
                     
                     { "content" : 
@@ -351463,7 +351463,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Walls^{(5)}" } ],
+                       "value" : "Walls [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note5]" } ],
                      "align" : "left" },
                     
                     { "content" : 
@@ -353874,27 +353874,24 @@
                 "table_notes" : 
                 [ 
                  { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note1",
-                  "content" : "Notes to Table 9.36.2.8.-C:" },
-                 
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note2",
                   "content" : "See Note A-Tables 9.36.2.8.-A and -B." },
                  
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note3",
+                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note2",
                   "content" : "See [REF:internal:nbc.divB.part1.sect1.subsect3.art1:long] ." },
                  
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note4",
+                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note3",
                   "content" : "Does not apply to below-grade floors over heated crawl spaces." },
                  
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note5",
+                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note4",
                   "content" : "Unheated floors shall be insulated to the effective thermal resistance required in Table 9.36.2.8.-C under their full bottom surface including exterior edges." },
                  
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note6",
+                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note5",
                   "content" : "Typically applies to floors-on-ground in full-height [REF:term:bmnt:basements]" },
                  
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note7",
+                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note6",
                   "content" : "Refers to undisturbed frost line before house is constructed." },
                  
-                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note8",
+                 { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.note7",
                   "content" : "See [REF:internal:nbc.divBV2.part9.sect25.subsect2.art3.sent5:long] for requirement on placement of insulation. The design of slabs-on-grade with an integral footing is addressed in Part 4 (see [REF:internal:nbc.divBV2.part9.sect16.subsect1.art2:long] )." } ],
                 "structure" : 
                 { "columns" : 7,
@@ -353929,13 +353926,13 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "[REF:term:bldng:Building] Assembly Below-[REF:term:grade:Grade] or in Contact with the Ground^{(1)}" } ],
+                       "value" : "[REF:term:bldng:Building] Assembly Below-[REF:term:grade:Grade] or in Contact with the Ground [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note1]" } ],
                      "align" : "center" },
                     
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Heating Degree-Days of [REF:term:bldng:Building] Location,^{(2)} in Celsius Degree-Days" } ],
+                       "value" : "Heating Degree-Days of [REF:term:bldng:Building] Location, [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note2] in Celsius Degree-Days" } ],
                      "align" : "center" } ] },
                   
                   { "id" : "nbc.divBV2.part9.sect36.subsect2.art8.table3.row2",
@@ -354041,7 +354038,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Unheated floors^{(3)}^{(4)}" } ] },
+                       "value" : "Unheated floors [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note3]  [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note4]" } ] },
                     
                     { "content" : 
                      [ 
@@ -354086,7 +354083,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "below frost line^{(5)}^{(6)}" } ] },
+                       "value" : "below frost line [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note5]  [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note6]" } ] },
                     
                     { "content" : 
                      [ 
@@ -354131,7 +354128,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "above frost line^{(6)}" } ] },
+                       "value" : "above frost line [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note6]" } ] },
                     
                     { "content" : 
                      [ 
@@ -354221,7 +354218,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Heated floors^{(7)}" } ] },
+                       "value" : "Heated floors [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note7]" } ] },
                     
                     { "content" : 
                      [ 
@@ -354266,7 +354263,7 @@
                     { "content" : 
                      [ 
                       { "type" : "text",
-                       "value" : "Slabs-on-grade with an integral footing^{(7)}" } ] },
+                       "value" : "Slabs-on-grade with an integral footing [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art8.table3.note7]" } ] },
                     
                     { "content" : 
                      [ 
@@ -626604,7 +626601,7 @@
    { "location_id" : "nbc.divBV2.part9.sect36.subsect2.art6.table3.row2",
     "type" : "original",
     "effective_date" : "2024-03-08",
-    "content" : "Cathedral ceilings and flat roofs^{(3)}4.674.674.675.025.025.02" },
+    "content" : "Cathedral ceilings and flat roofs [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note3]4.674.674.675.025.025.02" },
    
    { "location_id" : "nbc.divBV2.part9.sect36.subsect2.art6.table3.row2",
     "type" : "revision",
@@ -626613,7 +626610,7 @@
     "sequence" : 1,
     "effective_date" : "2025-06-16",
     "status" : "current",
-    "content" : "Cathedral ceilings and roof decks^{(3)}4.674.674.675.025.025.02",
+    "content" : "Cathedral ceilings and roof decks [REF:table-note:nbc.divBV2.part9.sect36.subsect2.art6.table3.note3]4.674.674.675.025.025.02",
     "change_summary" : "Struck out \"Cathedral ceilings and flat roofs(3)\" and substituted \"Cathedral ceilings and roof decks(3)\"",
     "note" : "Ministerial Order BA 2024 06" },
    

@@ -1640,15 +1640,36 @@ export function parseTextWithMarkers(
       }
 
       case 'tableNote': {
-        nodes.push(
-          React.createElement(CrossReferenceLink, {
-            key: `table-note-${marker.start}`,
-            referenceId: marker.tableNoteId!,
-            displayText: getNoteLabel(marker.tableNoteId!),
-            interactive,
-            tableNote: true,
-          })
-        );
+        const noteLink = React.createElement(CrossReferenceLink, {
+          key: `table-note-${marker.start}`,
+          referenceId: marker.tableNoteId!,
+          displayText: getNoteLabel(marker.tableNoteId!),
+          interactive,
+          tableNote: true,
+        });
+        if (nodes[nodes.length - 1] === '') {
+          nodes.pop();
+        }
+        const precedingNode = nodes[nodes.length - 1];
+
+        if (typeof precedingNode === 'string' && /\S$/.test(precedingNode)) {
+          nodes[nodes.length - 1] = precedingNode.slice(0, -1);
+          nodes.push(
+            React.createElement(
+              'span',
+              { key: `table-note-tail-${marker.start}`, className: 'cross-reference-link-tail' },
+              precedingNode.slice(-1),
+              noteLink
+            )
+          );
+        } else if (
+          React.isValidElement<{ className?: string; children?: React.ReactNode }>(precedingNode) &&
+          precedingNode.props.className === 'cross-reference-link-tail'
+        ) {
+          nodes[nodes.length - 1] = React.cloneElement(precedingNode, undefined, precedingNode.props.children, noteLink);
+        } else {
+          nodes.push(noteLink);
+        }
         lastIndex = skipWhitespaceBeforePunctuation(sanitizedText, marker.end);
         break;
       }

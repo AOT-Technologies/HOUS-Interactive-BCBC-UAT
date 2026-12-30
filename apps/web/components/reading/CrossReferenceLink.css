@@ -61,6 +61,10 @@
   vertical-align: baseline;
 }
 
+.cross-reference-link-tail {
+  white-space: nowrap;
+}
+
 .cross-reference-link--bracketed {
   text-align: left;
   overflow-wrap: anywhere;
