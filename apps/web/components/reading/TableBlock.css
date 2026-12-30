@@ -724,7 +724,7 @@
 .table-block[id="nbc.divBV2.part9.sect5.subsect5.art1.table1"] .table-block__note-label {
   margin-right: 0.63em;
 }
-.table-block[id="nbc.divBV2.part9.sect36.subsect2.art6.table3"] tbody > tr:nth-child(-n+3) > :first-child sup,
+.table-block[id="nbc.divBV2.part9.sect36.subsect2.art6.table3"] tbody > tr:nth-child(-n+3) > :first-child .cross-reference-link,
 .table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table4"] thead > tr:nth-child(1) > :nth-child(2) .cross-reference-link,
 .table-block[id="nbc.divBV2.part9.sect36.subsect2.art7.table4"] tbody .cross-reference-link {
   font-size: 0.667em;

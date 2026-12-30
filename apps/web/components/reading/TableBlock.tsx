@@ -788,7 +788,7 @@ const REINFORCEMENT_SPACING_TABLE_IDS = new Set<string>([
 const breakReinforcementSpacing = (text: string): string =>
   text
     .replace(/ or (?=\d)/g, ' or\n')
-    .replace(/\bat ?(?!800\b)(?=\d)/g, 'at\n')
+    .replace(/\bat ?(?=\d ?\d{3}\b)/g, 'at\n')
     .replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0');
 
 const withReinforcementSpacingBreaks = (

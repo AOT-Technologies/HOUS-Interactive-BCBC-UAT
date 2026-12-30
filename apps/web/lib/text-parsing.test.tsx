@@ -243,7 +243,7 @@ describe('parseTextWithMarkers - objective-based code references', () => {
 
     expect(crossRefs).toHaveLength(1);
     expect(crossRefs[0].props.displayText).toBe('(3)');
-    expect(nodes.filter((node) => typeof node === 'string').join('')).toBe('1');
+    expect(getTextContent(nodes)).toBe('1');
   });
 
   it('parses note references with explicit display label payload', () => {
@@ -696,6 +696,21 @@ describe('parseTextWithMarkers - objective-based code references', () => {
     expect(link.props.closingText).toBe(').');
     expect(nodes[0]).toBe('Go to the Tool ');
     expect(nodes[nodes.length - 1]).toBe(' Next.');
+  });
+
+  it('keeps table note markers on the same line as the end of the word before them', () => {
+    const nodes = parseTextWithMarkers(
+      'concrete forms, [REF:table-note:nbc.table1.note3]  [REF:table-note:nbc.table1.note4] 15 MPa',
+      [],
+      true
+    );
+    const tail = nodes.find(
+      (node) => React.isValidElement<{ className?: string }>(node) && node.props.className === 'cross-reference-link-tail'
+    );
+
+    expect(nodes[0]).toBe('concrete forms');
+    expect(getElementsByType([tail], CrossReferenceLink).map((link) => link.props.displayText)).toEqual(['(3)', '(4)']);
+    expect(nodes[nodes.length - 1]).toBe(' 15 MPa');
   });
 
   it('parses external references with explicit label text', () => {
